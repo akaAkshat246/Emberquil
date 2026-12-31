@@ -1,0 +1,247 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidSeal(val) {
+      return val is string && val in ['crimson', 'emerald', 'sapphire', 'gold', 'plum'];
+    }
+
+    function isValidHouse(val) {
+      return val is string && val in ['hogwarts', 'gryffindor', 'slytherin', 'ravenclaw', 'hufflepuff'];
+    }
+
+    function isValidLantern(data) {
+      return data.keys().hasAll(['wish', 'authorName', 'house', 'authorUid', 'createdAt'])
+        && data.keys().hasOnly(['wish', 'authorName', 'house', 'authorUid', 'createdAt'])
+        && data.wish is string && data.wish.size() >= 1 && data.wish.size() <= 140
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 40
+        && isValidHouse(data.house)
+        && data.authorUid is string && data.authorUid == request.auth.uid
+        && data.createdAt == request.time;
+    }
+
+    function isValidGrimoire(data) {
+      return data.keys().hasAll(['title', 'creatorName', 'creatorUid', 'unlockAt', 'pageCount', 'createdAt'])
+        && data.keys().hasOnly(['title', 'creatorName', 'creatorUid', 'unlockAt', 'pageCount', 'createdAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 64
+        && data.creatorName is string && data.creatorName.size() >= 1 && data.creatorName.size() <= 40
+        && data.creatorUid is string && data.creatorUid.size() >= 1 && data.creatorUid.size() <= 128
+        && data.unlockAt is string && data.unlockAt.size() >= 1 && data.unlockAt.size() <= 40
+        && data.pageCount is int && data.pageCount >= 0 && data.pageCount <= 500
+        && data.createdAt is timestamp;
+    }
+
+    function isValidGrimoirePage(data, grimoireId) {
+      return data.keys().hasAll(['grimoireId', 'authorName', 'authorUid', 'message', 'flowerId', 'createdAt'])
+        && data.keys().hasOnly(['grimoireId', 'authorName', 'authorUid', 'message', 'flowerId', 'createdAt'])
+        && data.grimoireId == grimoireId
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 40
+        && data.authorUid is string && data.authorUid == request.auth.uid
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 400
+        && data.flowerId is string && data.flowerId.size() >= 1 && data.flowerId.size() <= 48
+        && data.createdAt == request.time;
+    }
+
+    function isValidAnonymousLetter(data) {
+      return data.keys().hasAll(['recipientLabel', 'message', 'hints', 'choices', 'correctIndex', 'senderDisplay', 'senderUid', 'sealColor', 'createdAt'])
+        && data.keys().hasOnly(['recipientLabel', 'message', 'hints', 'choices', 'correctIndex', 'senderDisplay', 'senderUid', 'sealColor', 'createdAt'])
+        && data.recipientLabel is string && data.recipientLabel.size() >= 1 && data.recipientLabel.size() <= 48
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 500
+        && data.hints is list && data.hints.size() == 3 && data.hints[0] is string && data.hints[0].size() <= 120
+        && data.choices is list && data.choices.size() == 4 && data.choices[0] is string && data.choices[0].size() <= 48
+        && data.correctIndex is int && data.correctIndex >= 0 && data.correctIndex <= 3
+        && data.senderDisplay is string && data.senderDisplay.size() >= 1 && data.senderDisplay.size() <= 48
+        && data.senderUid is string && data.senderUid == request.auth.uid
+        && isValidSeal(data.sealColor)
+        && data.createdAt == request.time;
+    }
+
+    function isValidReport(data) {
+      return data.keys().hasAll(['letterId', 'reporterUid', 'reason', 'createdAt'])
+        && data.keys().hasOnly(['letterId', 'reporterUid', 'reason', 'createdAt'])
+        && isValidId(data.letterId)
+        && data.reporterUid is string && data.reporterUid == request.auth.uid
+        && data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 160
+        && data.createdAt == request.time;
+    }
+
+    function isValidTimeLockedLetter(data, userId) {
+      return data.keys().hasAll(['ownerUid', 'title', 'message', 'sealColor', 'unlockAt', 'createdAt'])
+        && data.keys().hasOnly(['ownerUid', 'title', 'message', 'sealColor', 'unlockAt', 'createdAt'])
+        && data.ownerUid == userId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 64
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 1200
+        && isValidSeal(data.sealColor)
+        && data.unlockAt is string && data.unlockAt.size() >= 1 && data.unlockAt.size() <= 40
+        && data.createdAt == request.time;
+    }
+
+    function isValidBlockedSender(data, userId, blockedUid) {
+      return data.keys().hasAll(['blockedUid', 'ownerUid', 'createdAt'])
+        && data.keys().hasOnly(['blockedUid', 'ownerUid', 'createdAt'])
+        && data.blockedUid == blockedUid
+        && data.ownerUid == userId
+        && data.createdAt == request.time;
+    }
+
+    function isValidVoiceSeal(data, userId) {
+      return data.keys().hasAll(['ownerUid', 'title', 'sender', 'sealColor', 'durationSec', 'audioDataUrl', 'createdAt'])
+        && data.keys().hasOnly(['ownerUid', 'title', 'sender', 'sealColor', 'durationSec', 'audioDataUrl', 'createdAt'])
+        && data.ownerUid == userId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 60
+        && data.sender is string && data.sender.size() >= 1 && data.sender.size() <= 40
+        && isValidSeal(data.sealColor)
+        && data.durationSec is number && data.durationSec > 0 && data.durationSec <= 16
+        && data.audioDataUrl is string && data.audioDataUrl.size() >= 10 && data.audioDataUrl.size() <= 180000
+        && data.createdAt == request.time;
+    }
+
+    function isValidSharedGift(data) {
+      return data.keys().hasAll(['kind', 'title', 'senderName', 'senderUid', 'recipientName', 'sealColor', 'payloadJson', 'createdAt'])
+        && data.keys().hasOnly(['kind', 'title', 'senderName', 'senderUid', 'recipientName', 'sealColor', 'payloadJson', 'createdAt'])
+        && data.kind is string && data.kind in ['howler', 'bouquet', 'card', 'owlery']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 48
+        && data.senderUid is string && data.senderUid == request.auth.uid
+        && data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 48
+        && isValidSeal(data.sealColor)
+        && data.payloadJson is string && data.payloadJson.size() >= 2 && data.payloadJson.size() <= 24000
+        && data.createdAt == request.time;
+    }
+
+    function isValidPassportDoc(data, userId) {
+      return data.keys().hasAll(['ownerUid', 'passportJson', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'passportJson', 'updatedAt'])
+        && data.ownerUid == userId
+        && data.passportJson is string && data.passportJson.size() >= 2 && data.passportJson.size() <= 60000
+        && data.updatedAt == request.time;
+    }
+
+    // Public startup health check document
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Live Midnight Sky Lanterns (publicly viewable; signed-in users can release lanterns)
+    match /lanterns/{lanternId} {
+      allow get: if isValidId(lanternId);
+      allow list: if request.query.limit != null && request.query.limit <= 50;
+      allow create: if isSignedIn() && isValidId(lanternId) && isValidLantern(incoming());
+      allow delete: if isSignedIn() && isValidId(lanternId) && existing().authorUid == request.auth.uid;
+    }
+
+    // Shared Group Grimoires (accessible by link ID; pages require sign-in to add)
+    match /grimoires/{grimoireId} {
+      allow get: if isValidId(grimoireId);
+      allow list: if isSignedIn() && resource.data.creatorUid == request.auth.uid;
+      allow create: if isSignedIn()
+        && isValidId(grimoireId)
+        && isValidGrimoire(incoming())
+        && incoming().creatorUid == request.auth.uid
+        && incoming().pageCount == 0
+        && incoming().createdAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(grimoireId)
+        && isValidGrimoire(incoming())
+        && incoming().creatorUid == existing().creatorUid
+        && incoming().createdAt == existing().createdAt
+        && (
+          (incoming().diff(existing()).affectedKeys().hasOnly(['pageCount'])
+            && incoming().pageCount == existing().pageCount + 1)
+          || (existing().creatorUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'unlockAt']))
+        );
+      allow delete: if isSignedIn() && isValidId(grimoireId) && existing().creatorUid == request.auth.uid;
+
+      match /pages/{pageId} {
+        allow get: if isValidId(grimoireId) && isValidId(pageId)
+          && exists(/databases/$(database)/documents/grimoires/$(grimoireId));
+        allow list: if resource.data.grimoireId == grimoireId;
+        allow create: if isSignedIn()
+          && isValidId(grimoireId)
+          && isValidId(pageId)
+          && isValidGrimoirePage(incoming(), grimoireId)
+          && exists(/databases/$(database)/documents/grimoires/$(grimoireId));
+        allow delete: if isSignedIn()
+          && isValidId(grimoireId)
+          && isValidId(pageId)
+          && existing().authorUid == request.auth.uid;
+      }
+    }
+
+    // Anonymous Letters (sign-in required to send; readable by share ID; sender can list own sent)
+    match /anonymousLetters/{letterId} {
+      allow get: if isValidId(letterId);
+      allow list: if isSignedIn() && resource.data.senderUid == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(letterId) && isValidAnonymousLetter(incoming());
+      allow delete: if isSignedIn() && isValidId(letterId) && existing().senderUid == request.auth.uid;
+    }
+
+    // Moderation Reports (write-only by signed-in users)
+    match /reports/{reportId} {
+      allow create: if isSignedIn() && isValidId(reportId) && isValidReport(incoming());
+    }
+
+    // Shareable Gifts (Howlers, Bouquets, Hogwarts Cards, Owlery Letters)
+    match /sharedGifts/{giftId} {
+      allow get: if isValidId(giftId);
+      allow list: if isSignedIn() && resource.data.senderUid == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(giftId) && isValidSharedGift(incoming());
+      allow delete: if isSignedIn() && isValidId(giftId) && existing().senderUid == request.auth.uid;
+    }
+
+    // Private per-user collections (Time-Locked 2028 Letters, Blocked Senders, Voice Seals, Passport)
+    match /users/{userId} {
+      match /passport/{docId} {
+        allow get: if isOwner(userId) && docId == 'main';
+        allow create, update: if isOwner(userId) && docId == 'main' && isValidPassportDoc(incoming(), userId);
+        allow delete: if isOwner(userId) && docId == 'main';
+      }
+
+      match /timeLockedLetters/{letterId} {
+        allow get: if isOwner(userId) && isValidId(letterId);
+        allow list: if isOwner(userId) && resource.data.ownerUid == request.auth.uid;
+        allow create: if isOwner(userId) && isValidId(letterId) && isValidTimeLockedLetter(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(letterId) && existing().ownerUid == request.auth.uid;
+      }
+
+      match /blockedSenders/{blockedUid} {
+        allow get: if isOwner(userId) && isValidId(blockedUid);
+        allow list: if isOwner(userId) && resource.data.ownerUid == request.auth.uid;
+        allow create: if isOwner(userId) && isValidId(blockedUid) && isValidBlockedSender(incoming(), userId, blockedUid);
+        allow delete: if isOwner(userId) && isValidId(blockedUid) && existing().ownerUid == request.auth.uid;
+      }
+
+      match /voiceSeals/{sealId} {
+        allow get: if isOwner(userId) && isValidId(sealId);
+        allow list: if isOwner(userId) && resource.data.ownerUid == request.auth.uid;
+        allow create: if isOwner(userId) && isValidId(sealId) && isValidVoiceSeal(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(sealId) && existing().ownerUid == request.auth.uid;
+      }
+    }
+  }
+}

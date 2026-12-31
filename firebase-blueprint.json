@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "Lantern": {
+      "title": "Lantern",
+      "description": "A floating New Year 2027 wish lantern displayed on the Live Midnight Sky.",
+      "type": "object",
+      "properties": {
+        "wish": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "house": { "type": "string", "enum": ["hogwarts", "gryffindor", "slytherin", "ravenclaw", "hufflepuff"] },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["wish", "authorName", "house", "authorUid", "createdAt"]
+    },
+    "Grimoire": {
+      "title": "Grimoire",
+      "description": "A shared Group Grimoire book where friends each contribute a page and flower.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "creatorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "unlockAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "pageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "creatorName", "creatorUid", "unlockAt", "pageCount", "createdAt"]
+    },
+    "GrimoirePage": {
+      "title": "GrimoirePage",
+      "description": "A single friend's page inside a shared Group Grimoire.",
+      "type": "object",
+      "properties": {
+        "grimoireId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "flowerId": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grimoireId", "authorName", "authorUid", "message", "flowerId", "createdAt"]
+    },
+    "AnonymousLetter": {
+      "title": "AnonymousLetter",
+      "description": "An anonymous wish letter with 3 hints and a sender guess option.",
+      "type": "object",
+      "properties": {
+        "recipientLabel": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "hints": { "type": "array" },
+        "choices": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "senderDisplay": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sealColor": { "type": "string", "enum": ["crimson", "emerald", "sapphire", "gold", "plum"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientLabel", "message", "hints", "choices", "correctIndex", "senderDisplay", "senderUid", "sealColor", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report for an anonymous letter.",
+      "type": "object",
+      "properties": {
+        "letterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["letterId", "reporterUid", "reason", "createdAt"]
+    },
+    "TimeLockedLetter": {
+      "title": "TimeLockedLetter",
+      "description": "A private letter written to yourself locked until 1 January 2028.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "sealColor": { "type": "string", "enum": ["crimson", "emerald", "sapphire", "gold", "plum"] },
+        "unlockAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "message", "sealColor", "unlockAt", "createdAt"]
+    },
+    "BlockedSender": {
+      "title": "BlockedSender",
+      "description": "Opaque sender UID blocked by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUid", "ownerUid", "createdAt"]
+    },
+    "VoiceSeal": {
+      "title": "VoiceSeal",
+      "description": "A sealed 15-second voice wish stored for personal playback.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "sender": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "sealColor": { "type": "string", "enum": ["crimson", "emerald", "sapphire", "gold", "plum"] },
+        "durationSec": { "type": "number" },
+        "audioDataUrl": { "type": "string", "minLength": 10, "maxLength": 180000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "sender", "sealColor", "durationSec", "audioDataUrl", "createdAt"]
+    },
+    "SharedGift": {
+      "title": "SharedGift",
+      "description": "A shareable Howler, Bouquet, Hogwarts Wish Card, or Owlery Letter opened with animated unsealing via share link.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["howler", "bouquet", "card", "owlery"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "sealColor": { "type": "string", "enum": ["crimson", "emerald", "sapphire", "gold", "plum"] },
+        "payloadJson": { "type": "string", "minLength": 2, "maxLength": 24000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kind", "title", "senderName", "senderUid", "recipientName", "sealColor", "payloadJson", "createdAt"]
+    },
+    "UserPassport": {
+      "title": "UserPassport",
+      "description": "Cloud-synced Wizarding Passport including House, Wand, Patronus, saved creations, and quiz progress.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "passportJson": { "type": "string", "minLength": 2, "maxLength": 60000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "passportJson", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/lanterns/{lanternId}": {
+      "schema": { "$ref": "#/entities/Lantern" },
+      "description": "Publicly viewable floating lanterns in the Live Midnight Sky."
+    },
+    "/grimoires/{grimoireId}": {
+      "schema": { "$ref": "#/entities/Grimoire" },
+      "description": "Shared Group Grimoire books accessible via link."
+    },
+    "/grimoires/{grimoireId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/GrimoirePage" },
+      "description": "Contributor pages inside a Group Grimoire."
+    },
+    "/anonymousLetters/{letterId}": {
+      "schema": { "$ref": "#/entities/AnonymousLetter" },
+      "description": "Anonymous letters with 3 hints and guess-the-sender mechanic."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Write-only moderation reports for anonymous letters."
+    },
+    "/users/{userId}/timeLockedLetters/{letterId}": {
+      "schema": { "$ref": "#/entities/TimeLockedLetter" },
+      "description": "Private time-locked letters opening on 1 January 2028."
+    },
+    "/users/{userId}/blockedSenders/{blockedUid}": {
+      "schema": { "$ref": "#/entities/BlockedSender" },
+      "description": "Private list of blocked anonymous sender IDs."
+    },
+    "/users/{userId}/voiceSeals/{sealId}": {
+      "schema": { "$ref": "#/entities/VoiceSeal" },
+      "description": "Private 15-second recorded voice wax seals."
+    },
+    "/sharedGifts/{giftId}": {
+      "schema": { "$ref": "#/entities/SharedGift" },
+      "description": "Shareable Howlers, Bouquets, Hogwarts Wish Cards, and Owlery Letters."
+    },
+    "/users/{userId}/passport/{docId}": {
+      "schema": { "$ref": "#/entities/UserPassport" },
+      "description": "Private cloud-synced Wizarding Passport document."
+    }
+  }
+}

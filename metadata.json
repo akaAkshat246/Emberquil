@@ -1,0 +1,6 @@
+{
+  "name": "Harry Potter — Wizarding World Hub",
+  "description": "An atmospheric replica of harrypotter.com featuring the Hogwarts Sorting Ceremony, Ollivanders Wand Discovery, Expecto Patronum reveal, editorial News & Features, playable quizzes, Portkey Games, Fact Files, Owlery New Year letters, and your Wizarding Passport.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
