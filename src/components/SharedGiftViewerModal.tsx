@@ -221,21 +221,31 @@ export function SharedGiftViewerModal({ giftId, onClose }: SharedGiftViewerModal
           ? 'A Sealed Hogwarts Card'
           : 'An Owlery Dispatch';
 
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm ${
+      className={`fixed inset-0 z-50 overflow-y-auto overscroll-contain backdrop-blur-sm ${
         isHowler ? 'bg-[#120406]/92' : 'bg-[#06080F]/90'
       }`}
+      style={{ WebkitOverflowScrolling: 'touch' }}
       onClick={onClose}
     >
-      <div
-        className={`animate-modal-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border p-6 shadow-2xl backdrop-blur-xl sm:p-9 ${
-          isHowler
-            ? 'border-[#C83737]/55 bg-[#1B090C]/85'
-            : 'glass-modal'
-        }`}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="flex min-h-full items-center justify-center p-3 sm:p-6">
+        <div
+          className={`animate-modal-in my-auto w-full max-w-2xl rounded-3xl border p-5 shadow-2xl backdrop-blur-xl sm:p-9 ${
+            isHowler
+              ? 'border-[#C83737]/55 bg-[#1B090C]/85'
+              : 'glass-modal'
+          }`}
+          onClick={(e) => e.stopPropagation()}
+        >
         <div className="flex items-start justify-between gap-4">
           <p
             className={`text-[11px] font-medium tracking-[0.24em] uppercase ${
@@ -290,7 +300,7 @@ export function SharedGiftViewerModal({ giftId, onClose }: SharedGiftViewerModal
             <div
               ref={envRef}
               onClick={unsealGift}
-              className={`relative flex aspect-[4/2.65] w-full max-w-md cursor-pointer flex-col items-center justify-center border-2 p-6 shadow-2xl ${
+              className={`relative flex min-h-[240px] w-full max-w-md cursor-pointer flex-col items-center justify-center rounded-2xl border-2 p-5 shadow-2xl sm:aspect-[4/2.65] sm:p-6 ${
                 isHowler
                   ? 'border-[#E05248] bg-gradient-to-br from-[#A61E22] via-[#891418] to-[#560B0E]'
                   : 'border-[#D4B06A]/55 bg-[radial-gradient(circle_at_50%_30%,#241D17_0%,#15121A_65%,#0D0F18_100%)]'
@@ -399,8 +409,11 @@ export function SharedGiftViewerModal({ giftId, onClose }: SharedGiftViewerModal
                   <h3 className="mt-5 font-display text-2xl font-semibold text-[#F4F1EA]">
                     {p.title}
                   </h3>
+                  <p className="mt-1.5 text-[11px] tracking-[0.18em] text-[#D4B06A] uppercase">
+                    For {gift.recipientName} · From {gift.senderName}
+                  </p>
                   {p.note && (
-                    <p className="mt-1 font-serif text-sm italic text-[#C6C4BE]">
+                    <p className="mt-2 font-serif text-sm italic text-[#C6C4BE]">
                       “{p.note}”
                     </p>
                   )}
@@ -408,7 +421,7 @@ export function SharedGiftViewerModal({ giftId, onClose }: SharedGiftViewerModal
                     type="button"
                     disabled={exporting}
                     onClick={() => handleDownloadBouquet(p)}
-                    className="mt-5 inline-flex cursor-pointer items-center gap-2 border border-[#D4B06A]/45 px-4 py-2 text-xs text-[#E6C782] hover:bg-[#161B2E]"
+                    className="glass-pill mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-xs text-[#E6C782] hover:bg-[#161B2E]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>{exporting ? 'Exporting...' : 'Download Bouquet PNG'}</span>
@@ -504,12 +517,13 @@ export function SharedGiftViewerModal({ giftId, onClose }: SharedGiftViewerModal
             <button
               type="button"
               onClick={onClose}
-              className="mt-7 cursor-pointer border border-[#D4B06A]/40 px-5 py-2.5 font-display text-xs tracking-[0.16em] text-[#E6C782] uppercase hover:bg-[#161B2E]"
+              className="glass-pill mt-7 cursor-pointer rounded-full px-5 py-2.5 font-display text-xs tracking-[0.16em] text-[#E6C782] uppercase hover:bg-[#161B2E]"
             >
               Create Your Own on Emberquill
             </button>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

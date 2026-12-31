@@ -876,8 +876,34 @@ export function GiftStudioSection({
                 </div>
               </div>
 
-              {/* Gift Tag Title & Note */}
+              {/* Gift Tag Title & Note + From / To */}
               <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-[11px] tracking-[0.2em] text-[#D4B06A] uppercase">
+                    Your Name (From)
+                  </label>
+                  <input
+                    type="text"
+                    value={sender}
+                    onChange={(e) => setSender(e.target.value)}
+                    placeholder="Your name"
+                    maxLength={40}
+                    className="glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-[11px] tracking-[0.2em] text-[#D4B06A] uppercase">
+                    Sending To (Recipient)
+                  </label>
+                  <input
+                    type="text"
+                    value={recipient}
+                    onChange={(e) => setRecipient(e.target.value)}
+                    placeholder="Recipient's name"
+                    maxLength={40}
+                    className="glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                  />
+                </div>
                 <div>
                   <label className="mb-1.5 block text-[11px] tracking-[0.2em] text-[#D4B06A] uppercase">
                     Tag Title
