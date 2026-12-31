@@ -19,7 +19,7 @@ export function Footer({ currentRoute, onNavigate, onOpenModal }: FooterProps) {
     `transition-colors hover:text-[#E6C782] ${active ? 'text-[#E6C782]' : 'text-[#C2C6D4]'}`;
 
   return (
-    <footer className="relative z-10 bg-[#060914]/42 pt-16 pb-24 backdrop-blur-md sm:pb-20">
+    <footer className="relative z-10 bg-[#060914]/42 py-16 backdrop-blur-md">
       <div className="gilt-rule mb-14" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">

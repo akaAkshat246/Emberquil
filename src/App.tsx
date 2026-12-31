@@ -17,7 +17,6 @@ import { AppRoute, getRouteFromPath, ROUTE_SEO, SITE_ORIGIN, SUBPAGE_META } from
 import { useAuth } from '@/src/components/AuthContext';
 import { loadCloudPassport, saveCloudPassport } from '@/src/lib/sharedGifts';
 import { AmbientStarfield } from '@/src/components/AmbientStarfield';
-import { AmbienceControl } from '@/src/components/AmbienceControl';
 import { DotWaveDivider } from '@/src/components/DotWaveDivider';
 import { Header } from '@/src/components/Header';
 import { HeroSection } from '@/src/components/HeroSection';
@@ -407,6 +406,7 @@ export default function App() {
         passport={passport}
         onNavigate={navigate}
         onOpenModal={setActiveModal}
+        onTriggerLightning={() => setLightningTrigger((n) => n + 1)}
       />
 
       <main className="relative z-10 min-h-[75vh]">
@@ -581,9 +581,6 @@ export default function App() {
           }}
         />
       )}
-
-      {/* Floating Music & Thunder Ambience Control */}
-      <AmbienceControl onTriggerLightning={() => setLightningTrigger((n) => n + 1)} />
 
       {/* Toast Notification */}
       {toast && (

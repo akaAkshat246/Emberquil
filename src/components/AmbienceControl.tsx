@@ -45,12 +45,27 @@ export function AmbienceControl({ onTriggerLightning }: AmbienceControlProps) {
 
   return (
     <div
-      className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2"
+      className="relative flex items-center"
       onMouseEnter={() => setExpanded(true)}
       onMouseLeave={() => setExpanded(false)}
     >
+      <button
+        type="button"
+        onClick={handlePrimaryToggle}
+        onFocus={() => setExpanded(true)}
+        title={anyOn ? 'Mute castle music and thunder' : 'Play enchanted music and thunder'}
+        aria-label={anyOn ? 'Mute castle music and thunder' : 'Play enchanted music and thunder'}
+        className={`glass-pill inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-all hover:scale-105 ${
+          anyOn
+            ? 'border-[#D4B06A]/65 bg-[#12192E]/85 text-[#E6C782]'
+            : 'text-[#D8D6CF] hover:border-[#D4B06A] hover:text-[#E6C782]'
+        }`}
+      >
+        {anyOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+      </button>
+
       {expanded && (
-        <div className="glass-modal animate-modal-in flex flex-col gap-1.5 rounded-2xl p-2">
+        <div className="glass-modal animate-modal-in absolute right-0 top-full z-50 mt-2.5 flex flex-col gap-1.5 rounded-2xl p-2">
           <button
             type="button"
             onClick={toggleMusic}
@@ -73,21 +88,6 @@ export function AmbienceControl({ onTriggerLightning }: AmbienceControlProps) {
           </button>
         </div>
       )}
-
-      <button
-        type="button"
-        onClick={handlePrimaryToggle}
-        onFocus={() => setExpanded(true)}
-        aria-label={anyOn ? 'Mute castle music and thunder' : 'Play enchanted music and thunder'}
-        className={`glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] uppercase shadow-xl transition-all hover:scale-[1.02] ${
-          anyOn
-            ? 'border-[#D4B06A]/65 bg-[#12192E]/80 text-[#E6C782]'
-            : 'text-[#D8D6CF] hover:border-[#D4B06A] hover:text-[#E6C782]'
-        }`}
-      >
-        {anyOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-        <span>{anyOn ? 'Sound On' : 'Music & Thunder'}</span>
-      </button>
     </div>
   );
 }

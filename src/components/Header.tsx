@@ -4,12 +4,14 @@ import { ActiveModal, WizardingPassport } from '@/src/types/wizarding';
 import { AppRoute, NavigateFn } from '@/src/lib/routes';
 import { HOUSES } from '@/src/data/wizardingData';
 import { LightningEmblem } from '@/src/components/WizardingMarks';
+import { AmbienceControl } from '@/src/components/AmbienceControl';
 
 interface HeaderProps {
   currentRoute: AppRoute;
   passport: WizardingPassport;
   onNavigate: NavigateFn;
   onOpenModal: (modal: ActiveModal) => void;
+  onTriggerLightning: () => void;
 }
 
 const DISCOVER_ITEMS: Array<{
@@ -26,7 +28,13 @@ const DISCOVER_ITEMS: Array<{
   { label: 'The Owlery Dispatch', action: 'owlery', note: 'Seal a 2027 parchment letter' },
 ];
 
-export function Header({ currentRoute, passport, onNavigate, onOpenModal }: HeaderProps) {
+export function Header({
+  currentRoute,
+  passport,
+  onNavigate,
+  onOpenModal,
+  onTriggerLightning,
+}: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [discoverOpen, setDiscoverOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -168,8 +176,10 @@ export function Header({ currentRoute, passport, onNavigate, onOpenModal }: Head
           </div>
         </nav>
 
-        {/* Zone 3: Single Primary Passport Button */}
-        <div className="flex items-center gap-3">
+        {/* Zone 3: Sound Icon + Passport Button */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <AmbienceControl onTriggerLightning={onTriggerLightning} />
+
           <button
             type="button"
             onClick={() => onOpenModal('passport')}
