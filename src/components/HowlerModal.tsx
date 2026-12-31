@@ -128,7 +128,7 @@ export function HowlerModal({ defaultRecipient = 'YOU', onClose }: HowlerModalPr
       onClick={onClose}
     >
       <div
-        className="animate-modal-in w-full max-w-xl rounded-3xl border border-[#C83737]/55 bg-[#1B090C]/82 p-6 shadow-2xl backdrop-blur-xl sm:p-9"
+        className="animate-modal-in max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#C83737]/55 bg-[#1B090C]/82 p-5 shadow-2xl backdrop-blur-xl sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">

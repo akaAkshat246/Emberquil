@@ -162,7 +162,7 @@ export function QuizzesSection({
           onClick={() => setActiveQuiz(null)}
         >
           <div
-            className="glass-modal animate-modal-in w-full max-w-xl rounded-3xl p-6 sm:p-9"
+            className="glass-modal animate-modal-in max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-3xl p-5 sm:p-9"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">

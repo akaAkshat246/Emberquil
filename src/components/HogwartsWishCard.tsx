@@ -79,10 +79,10 @@ export function HogwartsWishCard({
         <button
           type="button"
           onClick={onToggleView}
-          className="group relative block w-full cursor-pointer overflow-hidden border border-[#8E6A3A]/55 bg-[#20160E] text-left shadow-[0_28px_70px_rgba(0,0,0,0.62)] transition-transform duration-300 hover:-translate-y-0.5"
+          className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-[#8E6A3A]/55 bg-[#20160E] text-left shadow-[0_28px_70px_rgba(0,0,0,0.62)] transition-transform duration-300 hover:-translate-y-0.5"
           aria-label="Open Hogwarts envelope"
         >
-          <div className="relative aspect-[4/2.75] w-full">
+          <div className="relative min-h-[260px] w-full sm:aspect-[4/2.75]">
             <img
               src={REAL_BOTANICAL_SOURCES.parchmentBg}
               alt="Aged cotton parchment envelope"
@@ -117,7 +117,7 @@ export function HogwartsWishCard({
             </svg>
 
             {/* Iconic Emerald Ink Address Callout on Lower Envelope */}
-            <div className="relative z-10 flex h-full flex-col justify-between p-8 sm:p-12">
+            <div className="relative z-10 flex h-full min-h-[260px] flex-col justify-between gap-4 p-5 sm:min-h-0 sm:p-10">
               <div className="flex items-start justify-between">
                 <span className="font-display text-[10px] tracking-[0.26em] text-[#5B4021] uppercase">
                   By Owl Post · 2027
@@ -171,7 +171,7 @@ export function HogwartsWishCard({
       ) : (
         /* Opened Authentic Hogwarts Parchment Letter / Wish Card */
         <div
-          className="relative overflow-hidden border border-[#7E5D30]/60 shadow-[0_30px_80px_rgba(0,0,0,0.68)]"
+          className="relative overflow-hidden rounded-2xl border border-[#7E5D30]/60 shadow-[0_30px_80px_rgba(0,0,0,0.68)]"
           style={{ backgroundColor: '#2A1D12' }}
         >
           <img
@@ -184,9 +184,9 @@ export function HogwartsWishCard({
           <div className="absolute inset-0 bg-[#EFE0BE]/28" />
 
           {/* Content Container Safely Inside the Deckled Paper Margins */}
-          <div className="relative z-10 px-9 py-8 sm:px-14 sm:py-12">
+          <div className="relative z-10 px-4 py-5 sm:px-12 sm:py-10">
             <div
-              className="relative border px-5 py-6 sm:px-9 sm:py-8"
+              className="relative border px-4 py-5 sm:px-9 sm:py-8"
               style={{ borderColor: `${theme.border}80` }}
             >
               {/* Victorian Ornate Corner Filigree */}

@@ -457,11 +457,11 @@ export function GiftStudioSection({
           </p>
 
           {/* Studio Mode Tabs */}
-          <div className="glass-pill mt-9 inline-flex rounded-full p-1.5">
+          <div className="glass-pill mt-8 inline-flex max-w-full flex-wrap justify-center rounded-2xl p-1.5 sm:mt-9 sm:rounded-full">
             <button
               type="button"
               onClick={() => setTab('bouquet')}
-              className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
+              className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 font-display text-[11px] font-semibold tracking-[0.12em] uppercase transition-all sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.14em] ${
                 tab === 'bouquet'
                   ? 'bg-[#D4B06A] text-[#090B12] shadow-md'
                   : 'text-[#C6C4BE] hover:text-[#E6C782]'
@@ -473,7 +473,7 @@ export function GiftStudioSection({
             <button
               type="button"
               onClick={() => setTab('card')}
-              className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
+              className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 font-display text-[11px] font-semibold tracking-[0.12em] uppercase transition-all sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.14em] ${
                 tab === 'card'
                   ? 'bg-[#D4B06A] text-[#090B12] shadow-md'
                   : 'text-[#C6C4BE] hover:text-[#E6C782]'
@@ -739,7 +739,7 @@ export function GiftStudioSection({
                   ))}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {visibleStems.map((stem) => (
                     <button
                       key={stem.id}
@@ -773,7 +773,7 @@ export function GiftStudioSection({
                 <p className="mb-2 text-[11px] font-medium tracking-[0.22em] text-[#D4B06A] uppercase">
                   Silhouette
                 </p>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {ARRANGEMENT_STYLES.map((st) => (
                     <button
                       key={st.id}

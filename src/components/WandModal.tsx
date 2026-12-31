@@ -585,7 +585,7 @@ export function WandModal({ currentWand, onComplete, onClose }: WandModalProps) 
     >
       <div
         ref={panelRef}
-        className="glass-modal animate-modal-in relative w-full max-w-2xl overflow-hidden rounded-3xl p-6 sm:p-10"
+        className="glass-modal animate-modal-in relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto overflow-x-hidden rounded-3xl p-5 sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Warm flash overlay when the wand accepts its wizard */}

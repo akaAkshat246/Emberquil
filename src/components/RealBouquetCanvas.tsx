@@ -101,7 +101,7 @@ export function RealBouquetCanvas({
     <div
       ref={stageRef}
       onClick={() => onSelectPlacement?.(null)}
-      className={`relative select-none overflow-hidden ${compact ? 'aspect-[4/4.6]' : 'aspect-[44/50] w-full max-w-[440px]'} ${className}`}
+      className={`relative select-none overflow-hidden ${compact ? 'aspect-[4/4.6]' : 'aspect-[44/50] w-full max-w-[440px] rounded-2xl'} ${className}`}
       style={{
         background: compact
           ? 'transparent'

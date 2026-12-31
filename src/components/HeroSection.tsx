@@ -118,7 +118,7 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
 
         <h1
           data-hero-title
-          className="font-display text-4xl font-semibold leading-[1.08] tracking-[0.06em] text-[#F4F1EA] sm:text-6xl lg:text-[4.4rem]"
+          className="font-display text-3xl font-semibold leading-[1.1] tracking-[0.05em] text-[#F4F1EA] sm:text-6xl sm:tracking-[0.06em] lg:text-[4.4rem]"
         >
           Welcome the Year
           <span className="mt-1 block text-[#E6C782]">Beneath the Castle Stars</span>
@@ -136,37 +136,37 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
         {/* Live 2027 Countdown */}
         <div
           data-hero-countdown
-          className="glass-panel mt-10 rounded-3xl px-7 py-5 sm:px-11 sm:py-6"
+          className="glass-panel mt-8 w-full max-w-xl rounded-3xl px-4 py-4 sm:mt-10 sm:w-auto sm:max-w-none sm:px-11 sm:py-6"
         >
           {countdown.arrived ? (
-            <p className="font-display text-2xl font-semibold tracking-[0.14em] text-[#E6C782] uppercase sm:text-3xl">
+            <p className="font-display text-xl font-semibold tracking-[0.14em] text-[#E6C782] uppercase sm:text-3xl">
               Happy New Year 2027
             </p>
           ) : (
             <div>
-              <p className="mb-3 text-[10px] font-medium tracking-[0.26em] text-[#B8BAC6] uppercase">
+              <p className="mb-3 text-[10px] font-medium tracking-[0.2em] text-[#B8BAC6] uppercase sm:tracking-[0.26em]">
                 Countdown to Midnight · 1 January 2027
               </p>
-              <div className="flex items-center justify-center gap-4 sm:gap-7">
+              <div className="flex items-center justify-center gap-2.5 sm:gap-7">
                 {[
                   { label: 'Days', value: countdown.days },
                   { label: 'Hours', value: countdown.hours },
                   { label: 'Minutes', value: countdown.minutes },
                   { label: 'Seconds', value: countdown.seconds },
                 ].map((unit, idx) => (
-                  <div key={unit.label} className="flex items-center gap-4 sm:gap-7">
-                    <div className="text-center">
-                      <span className="block font-display text-3xl font-semibold tabular-nums text-[#F4F1EA] sm:text-4xl">
+                  <div key={unit.label} className="flex items-center gap-2.5 sm:gap-7">
+                    <div className="min-w-[3rem] text-center sm:min-w-0">
+                      <span className="block font-display text-2xl font-semibold tabular-nums text-[#F4F1EA] sm:text-4xl">
                         {unit.value}
                       </span>
-                      <span className="mt-1 block text-[10px] tracking-[0.2em] text-[#B8BAC6] uppercase">
+                      <span className="mt-1 block text-[9px] tracking-[0.14em] text-[#B8BAC6] uppercase sm:text-[10px] sm:tracking-[0.2em]">
                         {unit.label}
                       </span>
                     </div>
                     {idx < 3 && (
                       <span
                         data-hero-dot
-                        className="mb-4 h-1.5 w-1.5 rounded-full bg-[#D4B06A]"
+                        className="mb-4 h-1 w-1 rounded-full bg-[#D4B06A] sm:h-1.5 sm:w-1.5"
                         aria-hidden="true"
                       />
                     )}
@@ -178,12 +178,12 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
         </div>
 
         {/* Hero CTAs */}
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <div className="mt-8 flex w-full max-w-sm flex-col items-center justify-center gap-3 sm:mt-10 sm:w-auto sm:max-w-none sm:flex-row sm:gap-4">
           <button
             data-hero-cta
             type="button"
             onClick={() => onNavigate('/studio')}
-            className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#D4B06A] px-7 py-3.5 font-display text-xs font-semibold tracking-[0.18em] text-[#090B12] uppercase shadow-[0_12px_32px_-8px_rgba(212,176,106,0.5)] transition-all hover:scale-[1.02] hover:bg-[#E6C782]"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#D4B06A] px-7 py-3.5 font-display text-xs font-semibold tracking-[0.18em] text-[#090B12] uppercase shadow-[0_12px_32px_-8px_rgba(212,176,106,0.5)] transition-all hover:scale-[1.02] hover:bg-[#E6C782] sm:w-auto"
           >
             <Flower2 className="h-4 w-4" />
             <span>Make for yourself</span>
@@ -193,7 +193,7 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
             data-hero-cta
             type="button"
             onClick={() => onOpenModal(passport.house ? 'passport' : 'sorting')}
-            className="glass-pill inline-flex cursor-pointer items-center gap-2.5 rounded-full px-7 py-3.5 font-display text-xs font-semibold tracking-[0.18em] text-[#F4F1EA] uppercase transition-all hover:scale-[1.02] hover:border-[#D4B06A] hover:text-[#E6C782]"
+            className="glass-pill inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-display text-xs font-semibold tracking-[0.18em] text-[#F4F1EA] uppercase transition-all hover:scale-[1.02] hover:border-[#D4B06A] hover:text-[#E6C782] sm:w-auto"
           >
             <span>{passport.house ? 'Open Wizarding Passport' : 'Begin Sorting Ceremony'}</span>
           </button>

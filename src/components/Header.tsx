@@ -196,7 +196,7 @@ export function Header({ currentRoute, passport, onNavigate, onOpenModal }: Head
 
       {/* Mobile Navigation */}
       {mobileOpen && (
-        <div className="glass-modal rounded-b-2xl border-t-0 px-4 py-5 lg:hidden">
+        <div className="glass-modal max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-2xl border-t-0 px-4 py-5 lg:hidden">
           <div className="flex flex-col gap-3">
             {[
               { label: 'Home', route: '/' as AppRoute },

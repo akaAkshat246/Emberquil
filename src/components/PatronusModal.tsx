@@ -283,7 +283,7 @@ export function PatronusModal({ currentPatronus, onComplete, onClose }: Patronus
     >
       <div
         ref={panelRef}
-        className="glass-modal animate-modal-in relative w-full max-w-2xl overflow-hidden rounded-3xl border-[#89B4EA]/35 p-6 sm:p-10"
+        className="glass-modal animate-modal-in relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto overflow-x-hidden rounded-3xl border-[#89B4EA]/35 p-5 sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         {!casting && profile && (

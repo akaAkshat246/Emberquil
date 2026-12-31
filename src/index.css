@@ -35,6 +35,7 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    overflow-x: hidden;
   }
 
   section[id] {
@@ -45,6 +46,7 @@
     background-color: #060914;
     color: var(--parchment);
     overflow-x: hidden;
+    min-height: 100dvh;
   }
 
   h1,

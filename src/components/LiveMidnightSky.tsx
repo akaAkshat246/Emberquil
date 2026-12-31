@@ -345,7 +345,7 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
     <div className="glass-panel overflow-hidden rounded-3xl">
       <div
         ref={skyRef}
-        className="relative h-80 w-full overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,rgba(34,44,82,0.72)_0%,rgba(12,18,36,0.45)_54%,rgba(6,9,20,0.28)_100%)] sm:h-[26rem]"
+        className="relative h-72 w-full overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,rgba(34,44,82,0.72)_0%,rgba(12,18,36,0.45)_54%,rgba(6,9,20,0.28)_100%)] sm:h-[26rem]"
       >
         {/* Fireworks Burst Canvas */}
         <canvas
@@ -428,11 +428,11 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
           placeholder="Write a New Year 2027 wish to float in the live sky..."
           className="glass-input flex-1 rounded-full px-4 py-2.5 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
         />
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="submit"
             disabled={sending || !wishText.trim()}
-            className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] text-[#090B12] uppercase transition-all hover:bg-[#E6C782] disabled:opacity-45"
+            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] text-[#090B12] uppercase transition-all hover:bg-[#E6C782] disabled:opacity-45 sm:flex-none"
           >
             <Send className="h-3.5 w-3.5" />
             <span>{sending ? 'Rising...' : user ? 'Release Lantern' : 'Sign In & Float'}</span>
@@ -440,7 +440,7 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
           <button
             type="button"
             onClick={triggerFireworks}
-            className="glass-pill inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 font-display text-xs text-[#E6C782] uppercase transition-colors hover:bg-[#161D32]/80"
+            className="glass-pill inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 font-display text-xs text-[#E6C782] uppercase transition-colors hover:bg-[#161D32]/80 sm:flex-none"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>Fireworks</span>
