@@ -13,7 +13,7 @@ import {
 import { HOUSES, PATRONUSES } from '@/src/data/wizardingData';
 import { loadPassport, resetPassport, savePassport } from '@/src/lib/storage';
 import { ensureGsapPlugins, gsap, prefersReducedMotion, ScrollTrigger } from '@/src/lib/gsapSetup';
-import { AppRoute, getRouteFromPath, SUBPAGE_META } from '@/src/lib/routes';
+import { AppRoute, getRouteFromPath, ROUTE_SEO, SITE_ORIGIN, SUBPAGE_META } from '@/src/lib/routes';
 import { useAuth } from '@/src/components/AuthContext';
 import { loadCloudPassport, saveCloudPassport } from '@/src/lib/sharedGifts';
 import { AmbientStarfield } from '@/src/components/AmbientStarfield';
@@ -166,6 +166,28 @@ export default function App() {
     const accent = passport.house ? HOUSES[passport.house].accentHex : '#D4B06A';
     document.documentElement.style.setProperty('--house-accent', accent);
   }, [passport.house]);
+
+  // Sync per-route SEO title, description, canonical URL, and Open Graph metadata
+  useEffect(() => {
+    const seo = ROUTE_SEO[route];
+    const canonicalUrl = route === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route}`;
+    document.title = seo.title;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', seo.description);
+    setMeta('meta[property="og:title"]', seo.title);
+    setMeta('meta[property="og:description"]', seo.description);
+    setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', seo.title);
+    setMeta('meta[name="twitter:description"]', seo.description);
+
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+  }, [route]);
 
   useEffect(() => {
     if (!toast) return;
