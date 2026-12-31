@@ -90,9 +90,9 @@
 }
 
 .glass-panel {
-  background: rgba(11, 16, 32, 0.56);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  background: rgba(11, 16, 32, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(212, 176, 106, 0.22);
   box-shadow:
     0 20px 50px -20px rgba(0, 0, 0, 0.72),
@@ -100,9 +100,9 @@
 }
 
 .glass-card {
-  background: rgba(14, 20, 40, 0.48);
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  background: rgba(14, 20, 40, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(212, 176, 106, 0.2);
   box-shadow:
     0 16px 40px -18px rgba(0, 0, 0, 0.65),
@@ -110,9 +110,9 @@
 }
 
 .glass-modal {
-  background: rgba(9, 13, 26, 0.8);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  background: rgba(9, 13, 26, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(212, 176, 106, 0.26);
   box-shadow:
     0 32px 80px -20px rgba(0, 0, 0, 0.86),
@@ -120,17 +120,17 @@
 }
 
 .glass-pill {
-  background: rgba(14, 20, 40, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(14, 20, 40, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(212, 176, 106, 0.28);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-input {
-  background: rgba(7, 11, 24, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(7, 11, 24, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(212, 176, 106, 0.24);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
 }

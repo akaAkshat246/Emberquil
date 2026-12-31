@@ -202,12 +202,12 @@ export function AmbientStarfield({ lightningTrigger = 0 }: AmbientStarfieldProps
     const reduced = prefersReducedMotion();
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
@@ -217,8 +217,9 @@ export function AmbientStarfield({ lightningTrigger = 0 }: AmbientStarfieldProps
     resize();
 
     const clouds = createCloudBanks(width, height);
+    const isMobile = width < 768;
 
-    const orbCount = Math.min(22, Math.max(12, Math.floor((width * height) / 72000)));
+    const orbCount = isMobile ? 8 : Math.min(16, Math.max(10, Math.floor((width * height) / 90000)));
     const orbs: BokehOrb[] = Array.from({ length: orbCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -231,7 +232,7 @@ export function AmbientStarfield({ lightningTrigger = 0 }: AmbientStarfieldProps
       rgb: BOKEH_PALETTE[i % BOKEH_PALETTE.length],
     }));
 
-    const dotCount = Math.min(88, Math.max(44, Math.floor((width * height) / 17000)));
+    const dotCount = isMobile ? 36 : Math.min(72, Math.max(36, Math.floor((width * height) / 22000)));
     const dots: StarDot[] = Array.from({ length: dotCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -243,7 +244,7 @@ export function AmbientStarfield({ lightningTrigger = 0 }: AmbientStarfieldProps
       tint: STAR_TINTS[i % STAR_TINTS.length],
     }));
 
-    const emberCount = Math.min(32, Math.max(15, Math.floor(width / 48)));
+    const emberCount = isMobile ? 10 : Math.min(24, Math.max(12, Math.floor(width / 64)));
     const embers: RisingEmber[] = Array.from({ length: emberCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -359,9 +360,14 @@ export function AmbientStarfield({ lightningTrigger = 0 }: AmbientStarfieldProps
       }
     };
 
+    let lastDraw = 0;
     const renderFrame = () => {
+      if (document.hidden) return;
+      const now = performance.now();
+      if (lastDraw !== 0 && now - lastDraw < 30) return;
+      lastDraw = now;
       ctx.clearRect(0, 0, width, height);
-      elapsed += 0.016;
+      elapsed += 0.032;
 
       if (!reduced) {
         if (elapsed >= nextBurst) {
@@ -596,15 +602,12 @@ export function AmbientStarfield({ lightningTrigger = 0 }: AmbientStarfieldProps
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[radial-gradient(ellipse_at_18%_12%,#222D56_0%,#101830_44%,#060914_100%)]"
     >
       {/* Slowly breathing ambient aurora washes for a continuous living sky */}
-      <div className="celestial-aurora-gold absolute -left-[15%] top-[8%] h-[62vh] w-[62vw] rounded-full bg-[radial-gradient(circle,rgba(218,176,96,0.16)_0%,rgba(218,176,96,0.04)_48%,transparent_72%)] blur-3xl" />
-      <div className="celestial-aurora-blue absolute -right-[12%] top-[34%] h-[68vh] w-[58vw] rounded-full bg-[radial-gradient(circle,rgba(104,138,236,0.22)_0%,rgba(116,92,188,0.08)_50%,transparent_74%)] blur-3xl" />
-      <div className="celestial-aurora-amber absolute bottom-[-14%] left-[22%] h-[58vh] w-[66vw] rounded-full bg-[radial-gradient(circle,rgba(232,168,94,0.13)_0%,rgba(196,138,72,0.04)_52%,transparent_75%)] blur-3xl" />
+      <div className="celestial-aurora-gold absolute -left-[15%] top-[8%] h-[62vh] w-[62vw] rounded-full bg-[radial-gradient(circle,rgba(218,176,96,0.16)_0%,rgba(218,176,96,0.04)_48%,transparent_72%)]" />
+      <div className="celestial-aurora-blue absolute -right-[12%] top-[34%] h-[68vh] w-[58vw] rounded-full bg-[radial-gradient(circle,rgba(104,138,236,0.22)_0%,rgba(116,92,188,0.08)_50%,transparent_74%)]" />
+      <div className="celestial-aurora-amber absolute bottom-[-14%] left-[22%] h-[58vh] w-[66vw] rounded-full bg-[radial-gradient(circle,rgba(232,168,94,0.13)_0%,rgba(196,138,72,0.04)_52%,transparent_75%)]" />
 
       {/* Live Moving Clouds, Forked Lightning, Stars, Bokeh, Embers & Sparks Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-
-      {/* Subtle fixed film grain */}
-      <div className="grain-overlay absolute inset-0" />
     </div>
   );
 }

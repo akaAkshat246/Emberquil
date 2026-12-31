@@ -81,6 +81,8 @@ export function HomeShowcaseSection({ onNavigate }: HomeShowcaseSectionProps) {
                       <img
                         src={item.image}
                         alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                     </div>

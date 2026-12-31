@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActiveModal,
   HouseId,
@@ -21,31 +21,80 @@ import { DotWaveDivider } from '@/src/components/DotWaveDivider';
 import { Header } from '@/src/components/Header';
 import { HeroSection } from '@/src/components/HeroSection';
 import { HomeShowcaseSection } from '@/src/components/HomeShowcaseSection';
-import { GiftStudioSection } from '@/src/components/GiftStudioSection';
-import { CeremoniesHub } from '@/src/components/CeremoniesHub';
-import { NewsSection } from '@/src/components/NewsSection';
-import { QuizzesSection } from '@/src/components/QuizzesSection';
-import { PortkeyGamesSection } from '@/src/components/PortkeyGamesSection';
-import { FactFilesSection } from '@/src/components/FactFilesSection';
 import { Footer } from '@/src/components/Footer';
-import { SortingModal } from '@/src/components/SortingModal';
-import { WandModal } from '@/src/components/WandModal';
-import { PatronusModal } from '@/src/components/PatronusModal';
-import { OwleryModal } from '@/src/components/OwleryModal';
-import { PassportDrawer } from '@/src/components/PassportDrawer';
-import {
-  ExperienceModal,
-  MidnightLanternSection,
-  SpellsPageSection,
-} from '@/src/components/MidnightExperiencesSection';
-import { WizardWrappedModal } from '@/src/components/WizardWrappedModal';
-import { HowlerModal } from '@/src/components/HowlerModal';
-import { CandleRevealModal } from '@/src/components/CandleRevealModal';
-import { VoiceWaxSealModal } from '@/src/components/VoiceWaxSealModal';
-import { TimeCapsuleModal } from '@/src/components/TimeCapsuleModal';
-import { AnonymousLettersModal } from '@/src/components/AnonymousLettersModal';
-import { GroupGrimoireModal } from '@/src/components/GroupGrimoireModal';
-import { SharedGiftViewerModal } from '@/src/components/SharedGiftViewerModal';
+import type { ExperienceModal } from '@/src/components/MidnightExperiencesSection';
+
+const GiftStudioSection = lazy(() =>
+  import('@/src/components/GiftStudioSection').then((m) => ({ default: m.GiftStudioSection })),
+);
+const CeremoniesHub = lazy(() =>
+  import('@/src/components/CeremoniesHub').then((m) => ({ default: m.CeremoniesHub })),
+);
+const NewsSection = lazy(() =>
+  import('@/src/components/NewsSection').then((m) => ({ default: m.NewsSection })),
+);
+const QuizzesSection = lazy(() =>
+  import('@/src/components/QuizzesSection').then((m) => ({ default: m.QuizzesSection })),
+);
+const PortkeyGamesSection = lazy(() =>
+  import('@/src/components/PortkeyGamesSection').then((m) => ({ default: m.PortkeyGamesSection })),
+);
+const FactFilesSection = lazy(() =>
+  import('@/src/components/FactFilesSection').then((m) => ({ default: m.FactFilesSection })),
+);
+const MidnightLanternSection = lazy(() =>
+  import('@/src/components/MidnightExperiencesSection').then((m) => ({
+    default: m.MidnightLanternSection,
+  })),
+);
+const SpellsPageSection = lazy(() =>
+  import('@/src/components/MidnightExperiencesSection').then((m) => ({
+    default: m.SpellsPageSection,
+  })),
+);
+const SortingModal = lazy(() =>
+  import('@/src/components/SortingModal').then((m) => ({ default: m.SortingModal })),
+);
+const WandModal = lazy(() =>
+  import('@/src/components/WandModal').then((m) => ({ default: m.WandModal })),
+);
+const PatronusModal = lazy(() =>
+  import('@/src/components/PatronusModal').then((m) => ({ default: m.PatronusModal })),
+);
+const OwleryModal = lazy(() =>
+  import('@/src/components/OwleryModal').then((m) => ({ default: m.OwleryModal })),
+);
+const PassportDrawer = lazy(() =>
+  import('@/src/components/PassportDrawer').then((m) => ({ default: m.PassportDrawer })),
+);
+const WizardWrappedModal = lazy(() =>
+  import('@/src/components/WizardWrappedModal').then((m) => ({ default: m.WizardWrappedModal })),
+);
+const HowlerModal = lazy(() =>
+  import('@/src/components/HowlerModal').then((m) => ({ default: m.HowlerModal })),
+);
+const CandleRevealModal = lazy(() =>
+  import('@/src/components/CandleRevealModal').then((m) => ({ default: m.CandleRevealModal })),
+);
+const VoiceWaxSealModal = lazy(() =>
+  import('@/src/components/VoiceWaxSealModal').then((m) => ({ default: m.VoiceWaxSealModal })),
+);
+const TimeCapsuleModal = lazy(() =>
+  import('@/src/components/TimeCapsuleModal').then((m) => ({ default: m.TimeCapsuleModal })),
+);
+const AnonymousLettersModal = lazy(() =>
+  import('@/src/components/AnonymousLettersModal').then((m) => ({
+    default: m.AnonymousLettersModal,
+  })),
+);
+const GroupGrimoireModal = lazy(() =>
+  import('@/src/components/GroupGrimoireModal').then((m) => ({ default: m.GroupGrimoireModal })),
+);
+const SharedGiftViewerModal = lazy(() =>
+  import('@/src/components/SharedGiftViewerModal').then((m) => ({
+    default: m.SharedGiftViewerModal,
+  })),
+);
 
 export default function App() {
   const { user } = useAuth();
@@ -439,38 +488,46 @@ export default function App() {
               </div>
             </div>
 
-            {route === '/studio' && (
-              <GiftStudioSection
-                passport={passport}
-                onSaveBouquet={handleSaveBouquet}
-                onSaveCard={handleSaveCard}
-              />
-            )}
-            {route === '/lanterns' && (
-              <MidnightLanternSection passport={passport} />
-            )}
-            {route === '/ceremonies' && (
-              <CeremoniesHub passport={passport} onOpenModal={setActiveModal} />
-            )}
-            {route === '/spells' && (
-              <SpellsPageSection onOpenExperience={setActiveExperience} />
-            )}
-            {route === '/news' && (
-              <NewsSection
-                bookmarkedIds={passport.bookmarkedArticleIds}
-                onToggleBookmark={handleToggleBookmark}
-              />
-            )}
-            {route === '/quizzes' && (
-              <QuizzesSection
-                completedQuizzes={passport.completedQuizzes}
-                pollVoteId={passport.pollVoteId}
-                onCompleteQuiz={handleCompleteQuiz}
-                onVotePoll={handleVotePoll}
-              />
-            )}
-            {route === '/games' && <PortkeyGamesSection />}
-            {route === '/fact-files' && <FactFilesSection />}
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-7xl px-4 py-16 text-center font-display text-xs tracking-[0.2em] text-[#D4B06A] uppercase">
+                  Summoning page…
+                </div>
+              }
+            >
+              {route === '/studio' && (
+                <GiftStudioSection
+                  passport={passport}
+                  onSaveBouquet={handleSaveBouquet}
+                  onSaveCard={handleSaveCard}
+                />
+              )}
+              {route === '/lanterns' && (
+                <MidnightLanternSection passport={passport} />
+              )}
+              {route === '/ceremonies' && (
+                <CeremoniesHub passport={passport} onOpenModal={setActiveModal} />
+              )}
+              {route === '/spells' && (
+                <SpellsPageSection onOpenExperience={setActiveExperience} />
+              )}
+              {route === '/news' && (
+                <NewsSection
+                  bookmarkedIds={passport.bookmarkedArticleIds}
+                  onToggleBookmark={handleToggleBookmark}
+                />
+              )}
+              {route === '/quizzes' && (
+                <QuizzesSection
+                  completedQuizzes={passport.completedQuizzes}
+                  pollVoteId={passport.pollVoteId}
+                  onCompleteQuiz={handleCompleteQuiz}
+                  onVotePoll={handleVotePoll}
+                />
+              )}
+              {route === '/games' && <PortkeyGamesSection />}
+              {route === '/fact-files' && <FactFilesSection />}
+            </Suspense>
           </div>
         )}
       </main>
@@ -482,105 +539,107 @@ export default function App() {
       />
 
       {/* Modals & Passport Drawer */}
-      {activeModal === 'sorting' && (
-        <SortingModal
-          currentHouse={passport.house}
-          wizardName={passport.wizardName}
-          onComplete={handleSortComplete}
-          onClose={() => setActiveModal(null)}
-        />
-      )}
-      {activeModal === 'wand' && (
-        <WandModal
-          currentWand={passport.wand}
-          onComplete={handleWandComplete}
-          onClose={() => setActiveModal(null)}
-        />
-      )}
-      {activeModal === 'patronus' && (
-        <PatronusModal
-          currentPatronus={passport.patronus}
-          onComplete={handlePatronusComplete}
-          onClose={() => setActiveModal(null)}
-        />
-      )}
-      {activeModal === 'owlery' && (
-        <OwleryModal
-          defaultSender={passport.wizardName}
-          onDispatch={handleDispatchLetter}
-          onClose={() => setActiveModal(null)}
-        />
-      )}
-      {activeModal === 'passport' && (
-        <PassportDrawer
-          passport={passport}
-          cloudSynced={Boolean(user && cloudReadyUid === user.uid)}
-          onClose={() => setActiveModal(null)}
-          onUpdateName={(wizardName) => setPassport((prev) => ({ ...prev, wizardName }))}
-          onUpdateWish2027={(wish2027) => setPassport((prev) => ({ ...prev, wish2027 }))}
-          onOpenModal={setActiveModal}
-          onOpenGift={(giftId) => {
-            setActiveModal(null);
-            setActiveGiftId(giftId);
-          }}
-          onDeleteBouquet={handleDeleteBouquet}
-          onDeleteCard={handleDeleteCard}
-          onReset={handleReset}
-        />
-      )}
+      <Suspense fallback={null}>
+        {activeModal === 'sorting' && (
+          <SortingModal
+            currentHouse={passport.house}
+            wizardName={passport.wizardName}
+            onComplete={handleSortComplete}
+            onClose={() => setActiveModal(null)}
+          />
+        )}
+        {activeModal === 'wand' && (
+          <WandModal
+            currentWand={passport.wand}
+            onComplete={handleWandComplete}
+            onClose={() => setActiveModal(null)}
+          />
+        )}
+        {activeModal === 'patronus' && (
+          <PatronusModal
+            currentPatronus={passport.patronus}
+            onComplete={handlePatronusComplete}
+            onClose={() => setActiveModal(null)}
+          />
+        )}
+        {activeModal === 'owlery' && (
+          <OwleryModal
+            defaultSender={passport.wizardName}
+            onDispatch={handleDispatchLetter}
+            onClose={() => setActiveModal(null)}
+          />
+        )}
+        {activeModal === 'passport' && (
+          <PassportDrawer
+            passport={passport}
+            cloudSynced={Boolean(user && cloudReadyUid === user.uid)}
+            onClose={() => setActiveModal(null)}
+            onUpdateName={(wizardName) => setPassport((prev) => ({ ...prev, wizardName }))}
+            onUpdateWish2027={(wish2027) => setPassport((prev) => ({ ...prev, wish2027 }))}
+            onOpenModal={setActiveModal}
+            onOpenGift={(giftId) => {
+              setActiveModal(null);
+              setActiveGiftId(giftId);
+            }}
+            onDeleteBouquet={handleDeleteBouquet}
+            onDeleteCard={handleDeleteCard}
+            onReset={handleReset}
+          />
+        )}
 
-      {activeGiftId && (
-        <SharedGiftViewerModal
-          giftId={activeGiftId}
-          onClose={() => setActiveGiftId(null)}
-        />
-      )}
+        {activeGiftId && (
+          <SharedGiftViewerModal
+            giftId={activeGiftId}
+            onClose={() => setActiveGiftId(null)}
+          />
+        )}
 
-      {/* Midnight 2027 Experience Modals */}
-      {activeExperience === 'wrapped' && (
-        <WizardWrappedModal
-          wizardName={passport.wizardName}
-          onClose={() => setActiveExperience(null)}
-        />
-      )}
-      {activeExperience === 'howler' && (
-        <HowlerModal
-          defaultRecipient={passport.wizardName}
-          onClose={() => setActiveExperience(null)}
-        />
-      )}
-      {activeExperience === 'candle' && (
-        <CandleRevealModal onClose={() => setActiveExperience(null)} />
-      )}
-      {activeExperience === 'voice' && (
-        <VoiceWaxSealModal
-          defaultSender={passport.wizardName}
-          onClose={() => setActiveExperience(null)}
-        />
-      )}
-      {activeExperience === 'capsule' && (
-        <TimeCapsuleModal onClose={() => setActiveExperience(null)} />
-      )}
-      {activeExperience === 'anonymous' && (
-        <AnonymousLettersModal
-          initialLetterId={initialAnonId}
-          defaultSender={passport.wizardName}
-          onClose={() => {
-            setActiveExperience(null);
-            setInitialAnonId(null);
-          }}
-        />
-      )}
-      {activeExperience === 'grimoire' && (
-        <GroupGrimoireModal
-          initialGrimoireId={initialGrimoireId}
-          defaultAuthor={passport.wizardName}
-          onClose={() => {
-            setActiveExperience(null);
-            setInitialGrimoireId(null);
-          }}
-        />
-      )}
+        {/* Midnight 2027 Experience Modals */}
+        {activeExperience === 'wrapped' && (
+          <WizardWrappedModal
+            wizardName={passport.wizardName}
+            onClose={() => setActiveExperience(null)}
+          />
+        )}
+        {activeExperience === 'howler' && (
+          <HowlerModal
+            defaultRecipient={passport.wizardName}
+            onClose={() => setActiveExperience(null)}
+          />
+        )}
+        {activeExperience === 'candle' && (
+          <CandleRevealModal onClose={() => setActiveExperience(null)} />
+        )}
+        {activeExperience === 'voice' && (
+          <VoiceWaxSealModal
+            defaultSender={passport.wizardName}
+            onClose={() => setActiveExperience(null)}
+          />
+        )}
+        {activeExperience === 'capsule' && (
+          <TimeCapsuleModal onClose={() => setActiveExperience(null)} />
+        )}
+        {activeExperience === 'anonymous' && (
+          <AnonymousLettersModal
+            initialLetterId={initialAnonId}
+            defaultSender={passport.wizardName}
+            onClose={() => {
+              setActiveExperience(null);
+              setInitialAnonId(null);
+            }}
+          />
+        )}
+        {activeExperience === 'grimoire' && (
+          <GroupGrimoireModal
+            initialGrimoireId={initialGrimoireId}
+            defaultAuthor={passport.wizardName}
+            onClose={() => {
+              setActiveExperience(null);
+              setInitialGrimoireId(null);
+            }}
+          />
+        )}
+      </Suspense>
 
       {/* Toast Notification */}
       {toast && (

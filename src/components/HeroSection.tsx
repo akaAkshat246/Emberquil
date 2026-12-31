@@ -99,6 +99,8 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
           src={IMAGES.heroCastle}
           alt="Hogwarts Castle illuminated beneath a stormy midnight sky for New Year 2027"
           referrerPolicy="no-referrer"
+          decoding="async"
+          fetchPriority="high"
           className="absolute -top-[10%] left-0 h-[120%] w-full object-cover object-center opacity-52 mix-blend-screen will-change-transform"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#060914]/38 via-[#060914]/18 to-transparent" />
