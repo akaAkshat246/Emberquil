@@ -124,7 +124,7 @@ export function CandleRevealModal({ onClose }: CandleRevealModalProps) {
       }}
     >
       <div
-        className="w-full max-w-lg border border-[#D4B06A]/35 bg-[#0A0C15] p-6 sm:p-9"
+        className="glass-modal animate-modal-in w-full max-w-lg rounded-3xl p-6 sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -145,7 +145,7 @@ export function CandleRevealModal({ onClose }: CandleRevealModalProps) {
         </div>
 
         {/* Candle Stage */}
-        <div className="relative mt-6 flex h-56 flex-col items-center justify-end overflow-hidden border border-[#D4B06A]/18 bg-gradient-to-b from-[#07080F] via-[#0B0D18] to-[#111525] pb-4">
+        <div className="relative mt-6 flex h-56 flex-col items-center justify-end overflow-hidden rounded-2xl border border-[#D4B06A]/18 bg-gradient-to-b from-[#07080F]/80 via-[#0B0D18]/80 to-[#111525]/80 pb-4">
           {/* Warm candlelight radial glow */}
           {!extinguished && (
             <div
@@ -192,11 +192,11 @@ export function CandleRevealModal({ onClose }: CandleRevealModalProps) {
               value={secretMessage}
               onChange={(e) => setSecretMessage(e.target.value)}
               maxLength={140}
-              className="w-full border border-[#D4B06A]/22 bg-[#07080F] px-3.5 py-2 text-xs text-[#C6C4BE] outline-none focus:border-[#D4B06A]"
+              className="glass-input w-full rounded-xl px-3.5 py-2 text-xs text-[#C6C4BE] outline-none focus:border-[#D4B06A]"
             />
 
             {micActive && (
-              <div className="h-1.5 w-full overflow-hidden bg-[#1B2136]">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1B2136]">
                 <div
                   className="h-full bg-[#E6C782] transition-all duration-75"
                   style={{ width: `${breathLevel}%` }}
@@ -209,7 +209,7 @@ export function CandleRevealModal({ onClose }: CandleRevealModalProps) {
                 <button
                   type="button"
                   onClick={startMicBlow}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[#D4B06A]/45 px-5 py-2.5 font-display text-xs tracking-[0.14em] text-[#E6C782] uppercase hover:bg-[#171E33]"
+                  className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs tracking-[0.14em] text-[#E6C782] uppercase hover:bg-[#171E33]"
                 >
                   <Mic className="h-4 w-4" />
                   <span>Blow Into Mic</span>
@@ -218,7 +218,7 @@ export function CandleRevealModal({ onClose }: CandleRevealModalProps) {
                 <button
                   type="button"
                   onClick={stopMic}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[#C54A3D]/50 px-5 py-2.5 font-display text-xs tracking-[0.14em] text-[#F18F85] uppercase"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#C54A3D]/50 px-5 py-2.5 font-display text-xs tracking-[0.14em] text-[#F18F85] uppercase"
                 >
                   <MicOff className="h-4 w-4" />
                   <span>Stop Mic</span>

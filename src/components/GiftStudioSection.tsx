@@ -457,13 +457,13 @@ export function GiftStudioSection({
           </p>
 
           {/* Studio Mode Tabs */}
-          <div className="mt-9 inline-flex border border-[#D4B06A]/32 bg-[#0B1020]/62 p-1 backdrop-blur-md">
+          <div className="glass-pill mt-9 inline-flex rounded-full p-1.5">
             <button
               type="button"
               onClick={() => setTab('bouquet')}
-              className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] uppercase transition-colors ${
+              className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
                 tab === 'bouquet'
-                  ? 'bg-[#D4B06A] text-[#090B12]'
+                  ? 'bg-[#D4B06A] text-[#090B12] shadow-md'
                   : 'text-[#C6C4BE] hover:text-[#E6C782]'
               }`}
             >
@@ -473,9 +473,9 @@ export function GiftStudioSection({
             <button
               type="button"
               onClick={() => setTab('card')}
-              className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] uppercase transition-colors ${
+              className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
                 tab === 'card'
-                  ? 'bg-[#D4B06A] text-[#090B12]'
+                  ? 'bg-[#D4B06A] text-[#090B12] shadow-md'
                   : 'text-[#C6C4BE] hover:text-[#E6C782]'
               }`}
             >
@@ -489,7 +489,7 @@ export function GiftStudioSection({
         {tab === 'bouquet' && (
           <div className="mt-12 grid gap-8 lg:grid-cols-[1.06fr_1fr] lg:items-start">
             {/* Live Photorealistic Bouquet Stage */}
-            <div className="border border-[#D4B06A]/24 bg-[#080C18]/62 p-5 backdrop-blur-md sm:p-7">
+            <div className="glass-panel rounded-3xl p-5 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-[0.18em] text-[#9EA1AE] uppercase">
                 <span>Drag any stem to arrange</span>
                 <span className="tabular-nums">
@@ -514,7 +514,7 @@ export function GiftStudioSection({
 
               {/* Selected Stem Fine-Tune Controls */}
               {selectedPlacement && selectedSpec && (
-                <div className="mt-4 border border-[#D4B06A]/35 bg-[#101424] p-4">
+                <div className="glass-card mt-4 rounded-2xl border-[#D4B06A]/35 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span
@@ -530,7 +530,7 @@ export function GiftStudioSection({
                         type="button"
                         onClick={() => nudgeLayer(1)}
                         title="Bring forward"
-                        className="cursor-pointer border border-[#D4B06A]/25 px-2 py-1 text-[10px] font-medium tracking-[0.12em] text-[#E6C782] uppercase hover:border-[#D4B06A]"
+                        className="cursor-pointer rounded-lg border border-[#D4B06A]/25 px-2.5 py-1 text-[10px] font-medium tracking-[0.12em] text-[#E6C782] uppercase hover:border-[#D4B06A]"
                       >
                         Front
                       </button>
@@ -538,7 +538,7 @@ export function GiftStudioSection({
                         type="button"
                         onClick={() => nudgeLayer(-1)}
                         title="Send back"
-                        className="cursor-pointer border border-[#D4B06A]/25 px-2 py-1 text-[10px] font-medium tracking-[0.12em] text-[#E6C782] uppercase hover:border-[#D4B06A]"
+                        className="cursor-pointer rounded-lg border border-[#D4B06A]/25 px-2.5 py-1 text-[10px] font-medium tracking-[0.12em] text-[#E6C782] uppercase hover:border-[#D4B06A]"
                       >
                         Back
                       </button>
@@ -546,7 +546,7 @@ export function GiftStudioSection({
                         type="button"
                         onClick={duplicateSelected}
                         title="Duplicate stem"
-                        className="cursor-pointer border border-[#D4B06A]/25 p-1.5 text-[#E6C782] hover:border-[#D4B06A]"
+                        className="cursor-pointer rounded-lg border border-[#D4B06A]/25 p-1.5 text-[#E6C782] hover:border-[#D4B06A]"
                       >
                         <Copy className="h-3.5 w-3.5" />
                       </button>
@@ -554,7 +554,7 @@ export function GiftStudioSection({
                         type="button"
                         onClick={removeSelected}
                         title="Remove stem"
-                        className="cursor-pointer border border-[#C54A3D]/45 p-1.5 text-[#E39A94] hover:border-[#C54A3D]"
+                        className="cursor-pointer rounded-lg border border-[#C54A3D]/45 p-1.5 text-[#E39A94] hover:border-[#C54A3D]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -604,7 +604,7 @@ export function GiftStudioSection({
                   type="button"
                   onClick={() => handleAutoArrange(arrangement)}
                   disabled={placements.length === 0}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[#D4B06A]/40 px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.14em] text-[#E6C782] uppercase hover:bg-[#161B2E] disabled:opacity-45"
+                  className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.14em] text-[#E6C782] uppercase hover:bg-[#161B2E] disabled:opacity-45"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Auto-Arrange</span>
@@ -613,7 +613,7 @@ export function GiftStudioSection({
                   type="button"
                   onClick={handleSaveBouquet}
                   disabled={placements.length === 0}
-                  className="inline-flex cursor-pointer items-center gap-2 bg-[#D4B06A] px-5 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#090B12] uppercase transition-colors hover:bg-[#E6C782] disabled:opacity-45"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#090B12] uppercase transition-colors hover:bg-[#E6C782] disabled:opacity-45"
                 >
                   <BookmarkCheck className="h-3.5 w-3.5" />
                   <span>Save Bouquet</span>
@@ -622,7 +622,7 @@ export function GiftStudioSection({
                   type="button"
                   onClick={handleDownloadBouquet}
                   disabled={placements.length === 0 || exportingBouquet}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[#D4B06A]/45 px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.14em] text-[#E6C782] uppercase hover:bg-[#161B2E] disabled:opacity-45"
+                  className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.14em] text-[#E6C782] uppercase hover:bg-[#161B2E] disabled:opacity-45"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>{exportingBouquet ? 'Exporting...' : 'Download PNG'}</span>
@@ -631,7 +631,7 @@ export function GiftStudioSection({
                   type="button"
                   onClick={handleShareBouquet}
                   disabled={placements.length === 0 || sharingBouquet}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[#D4B06A]/45 bg-[#151A2C] px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.14em] text-[#F4F1EA] uppercase hover:border-[#D4B06A] disabled:opacity-45"
+                  className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.14em] text-[#F4F1EA] uppercase hover:border-[#D4B06A] disabled:opacity-45"
                 >
                   {copiedKey === 'bouquet' ? <Check className="h-3.5 w-3.5 text-[#54A87F]" /> : <Link2 className="h-3.5 w-3.5 text-[#D4B06A]" />}
                   <span>
@@ -646,7 +646,7 @@ export function GiftStudioSection({
                 </button>
               </div>
               {bouquetShareUrl && (
-                <div className="mt-3 flex items-center justify-between gap-2 border border-[#54A87F]/45 bg-[#12261F] px-3 py-2 text-[11px] text-[#D5F2E4]">
+                <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl border border-[#54A87F]/45 bg-[#12261F]/80 px-4 py-2.5 text-[11px] text-[#D5F2E4] backdrop-blur-md">
                   <span className="truncate">{bouquetShareUrl}</span>
                   <button
                     type="button"
@@ -664,7 +664,7 @@ export function GiftStudioSection({
             </div>
 
             {/* Bouquet Customization Controls */}
-            <div className="space-y-6 border border-[#D4B06A]/22 bg-[#0B1020]/62 p-6 backdrop-blur-md sm:p-7">
+            <div className="glass-panel space-y-6 rounded-3xl p-6 sm:p-7">
               {/* Quick Curated Presets */}
               <div>
                 <p className="mb-2.5 text-[11px] font-medium tracking-[0.22em] text-[#D4B06A] uppercase">
@@ -676,7 +676,7 @@ export function GiftStudioSection({
                       key={preset.id}
                       type="button"
                       onClick={() => applyPreset(preset.id)}
-                      className="cursor-pointer whitespace-nowrap border border-[#D4B06A]/22 bg-[#121626] px-3 py-1.5 text-xs text-[#E6E3DC] transition-colors hover:border-[#D4B06A] hover:text-[#E6C782]"
+                      className="glass-pill cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs text-[#E6E3DC] transition-colors hover:border-[#D4B06A] hover:text-[#E6C782]"
                     >
                       {preset.label}
                     </button>
@@ -728,10 +728,10 @@ export function GiftStudioSection({
                       key={cat}
                       type="button"
                       onClick={() => setStemFilter(cat)}
-                      className={`cursor-pointer border px-2.5 py-1 text-[11px] transition-colors ${
+                      className={`cursor-pointer rounded-full border px-3 py-1 text-[11px] transition-colors ${
                         stemFilter === cat
                           ? 'border-[#D4B06A] bg-[#D4B06A] text-[#090B12]'
-                          : 'border-[#D4B06A]/18 bg-[#121626] text-[#B8BAC6] hover:border-[#D4B06A]/45'
+                          : 'glass-pill text-[#B8BAC6] hover:border-[#D4B06A]/45'
                       }`}
                     >
                       {cat}
@@ -739,15 +739,15 @@ export function GiftStudioSection({
                   ))}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2.5">
                   {visibleStems.map((stem) => (
                     <button
                       key={stem.id}
                       type="button"
                       onClick={() => addStem(stem.id)}
-                      className="flex cursor-pointer items-center gap-2.5 border border-[#D4B06A]/18 bg-[#121626] px-2.5 py-2 text-left transition-colors hover:border-[#D4B06A]/60 hover:bg-[#192038]"
+                      className="glass-card flex cursor-pointer items-center gap-2.5 rounded-2xl px-3 py-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#D4B06A]/60 hover:bg-[#192038]/80"
                     >
-                      <div className="flex h-10 w-9 shrink-0 items-center justify-center rounded-sm bg-[#1A2033] p-0.5">
+                      <div className="flex h-10 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1A2033]/80 p-0.5">
                         <img
                           src={stemThumbs[stem.id] ?? stem.photoSrc}
                           alt={stem.name}
@@ -779,10 +779,10 @@ export function GiftStudioSection({
                       key={st.id}
                       type="button"
                       onClick={() => handleAutoArrange(st.id)}
-                      className={`cursor-pointer border px-2.5 py-2 text-left transition-colors ${
+                      className={`cursor-pointer rounded-2xl border px-3 py-2.5 text-left transition-all ${
                         arrangement === st.id
-                          ? 'border-[#D4B06A] bg-[#192038] text-[#F4F1EA]'
-                          : 'border-[#D4B06A]/18 bg-[#121626] text-[#B8BAC6] hover:border-[#D4B06A]/45'
+                          ? 'border-[#D4B06A] bg-[#192038]/85 text-[#F4F1EA]'
+                          : 'glass-card text-[#B8BAC6] hover:border-[#D4B06A]/45'
                       }`}
                     >
                       <span className="block text-xs font-medium">{st.label}</span>
@@ -814,10 +814,10 @@ export function GiftStudioSection({
                       key={w.id}
                       type="button"
                       onClick={() => setWrap(w.id)}
-                      className={`inline-flex cursor-pointer items-center gap-2 border px-3 py-1.5 text-xs transition-colors ${
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs transition-all ${
                         wrap === w.id
-                          ? 'border-[#D4B06A] bg-[#192038] text-[#F4F1EA]'
-                          : 'border-[#D4B06A]/18 bg-[#121626] text-[#B8BAC6] hover:border-[#D4B06A]/45'
+                          ? 'border-[#D4B06A] bg-[#192038]/85 text-[#F4F1EA]'
+                          : 'glass-pill text-[#B8BAC6] hover:border-[#D4B06A]/45'
                       }`}
                     >
                       <span
@@ -863,10 +863,10 @@ export function GiftStudioSection({
                         key={b.id}
                         type="button"
                         onClick={() => setBowStyle(b.id)}
-                        className={`cursor-pointer border px-2.5 py-1.5 text-xs ${
+                        className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs transition-colors ${
                           bowStyle === b.id
-                            ? 'border-[#D4B06A] bg-[#192038] text-[#F4F1EA]'
-                            : 'border-[#D4B06A]/18 bg-[#121626] text-[#B8BAC6]'
+                            ? 'border-[#D4B06A] bg-[#192038]/85 text-[#F4F1EA]'
+                            : 'glass-pill text-[#B8BAC6]'
                         }`}
                       >
                         {b.label}
@@ -887,7 +887,7 @@ export function GiftStudioSection({
                     value={bouquetTitle}
                     onChange={(e) => setBouquetTitle(e.target.value)}
                     maxLength={40}
-                    className="w-full border border-[#D4B06A]/25 bg-[#090B12] px-3 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                    className="glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
                   />
                 </div>
                 <div>
@@ -899,7 +899,7 @@ export function GiftStudioSection({
                     value={bouquetNote}
                     onChange={(e) => setBouquetNote(e.target.value)}
                     maxLength={80}
-                    className="w-full border border-[#D4B06A]/25 bg-[#090B12] px-3 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                    className="glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
                   />
                 </div>
               </div>
@@ -939,14 +939,14 @@ export function GiftStudioSection({
                 <button
                   type="button"
                   onClick={() => setCardView((v) => (v === 'envelope' ? 'letter' : 'envelope'))}
-                  className="cursor-pointer border border-[#D4B06A]/45 px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#E6C782] uppercase hover:bg-[#161B2E]"
+                  className="glass-pill cursor-pointer rounded-full px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#E6C782] uppercase hover:bg-[#161B2E]"
                 >
                   {cardView === 'envelope' ? 'Open Letter' : 'Seal in Envelope'}
                 </button>
                 <button
                   type="button"
                   onClick={handleStampSeal}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[#D4B06A]/45 bg-[#151A2C] px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#F4F1EA] uppercase hover:border-[#D4B06A]"
+                  className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#F4F1EA] uppercase hover:border-[#D4B06A]"
                 >
                   <Stamp className="h-3.5 w-3.5 text-[#D4B06A]" />
                   <span>{sealedFeedback ? 'Wax Sealed' : 'Stamp Wax Seal'}</span>
@@ -954,7 +954,7 @@ export function GiftStudioSection({
                 <button
                   type="button"
                   onClick={handleSaveCard}
-                  className="inline-flex cursor-pointer items-center gap-2 bg-[#D4B06A] px-5 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#090B12] uppercase hover:bg-[#E6C782]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#090B12] uppercase hover:bg-[#E6C782]"
                 >
                   <BookmarkCheck className="h-3.5 w-3.5" />
                   <span>Save Card</span>
@@ -963,7 +963,7 @@ export function GiftStudioSection({
                   type="button"
                   onClick={handleDownloadCard}
                   disabled={exportingCard}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[#D4B06A]/45 px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#E6C782] uppercase hover:bg-[#161B2E] disabled:opacity-45"
+                  className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.16em] text-[#E6C782] uppercase hover:bg-[#161B2E] disabled:opacity-45"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>{exportingCard ? 'Exporting...' : 'Download PNG'}</span>
@@ -972,7 +972,7 @@ export function GiftStudioSection({
                   type="button"
                   onClick={handleShareCard}
                   disabled={sharingCard}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[#D4B06A]/45 bg-[#151A2C] px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.14em] text-[#F4F1EA] uppercase hover:border-[#D4B06A] disabled:opacity-45"
+                  className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-display text-[11px] font-semibold tracking-[0.14em] text-[#F4F1EA] uppercase hover:border-[#D4B06A] disabled:opacity-45"
                 >
                   {copiedKey === 'card' ? <Check className="h-3.5 w-3.5 text-[#54A87F]" /> : <Link2 className="h-3.5 w-3.5 text-[#D4B06A]" />}
                   <span>
@@ -987,7 +987,7 @@ export function GiftStudioSection({
                 </button>
               </div>
               {cardShareUrl && (
-                <div className="mt-3 flex w-full max-w-md items-center justify-between gap-2 border border-[#54A87F]/45 bg-[#12261F] px-3 py-2 text-[11px] text-[#D5F2E4]">
+                <div className="mt-3 flex w-full max-w-md items-center justify-between gap-2 rounded-2xl border border-[#54A87F]/45 bg-[#12261F]/80 px-4 py-2.5 text-[11px] text-[#D5F2E4] backdrop-blur-md">
                   <span className="truncate">{cardShareUrl}</span>
                   <button
                     type="button"
@@ -1005,7 +1005,7 @@ export function GiftStudioSection({
             </div>
 
             {/* Hogwarts Card Controls */}
-            <div className="space-y-5 border border-[#D4B06A]/22 bg-[#0B1020]/62 p-6 backdrop-blur-md sm:p-7">
+            <div className="glass-panel space-y-5 rounded-3xl p-6 sm:p-7">
               <div>
                 <p className="mb-2 text-[11px] font-medium tracking-[0.22em] text-[#D4B06A] uppercase">
                   House Stationery &amp; Crest Border
@@ -1016,10 +1016,10 @@ export function GiftStudioSection({
                       key={t.id}
                       type="button"
                       onClick={() => setThemeId(t.id)}
-                      className={`cursor-pointer border px-3 py-1.5 text-xs transition-colors ${
+                      className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs transition-colors ${
                         themeId === t.id
-                          ? 'border-[#D4B06A] bg-[#1A2138] text-[#F4F1EA]'
-                          : 'border-[#D4B06A]/18 bg-[#121626] text-[#B8BAC6] hover:border-[#D4B06A]/45'
+                          ? 'border-[#D4B06A] bg-[#1A2138]/85 text-[#F4F1EA]'
+                          : 'glass-pill text-[#B8BAC6] hover:border-[#D4B06A]/45'
                       }`}
                     >
                       {t.label}
@@ -1042,10 +1042,10 @@ export function GiftStudioSection({
                       key={ink.id}
                       type="button"
                       onClick={() => setInkStyle(ink.id)}
-                      className={`cursor-pointer border px-3 py-1.5 text-xs ${
+                      className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs transition-colors ${
                         inkStyle === ink.id
-                          ? 'border-[#D4B06A] bg-[#1A2138] text-[#E6C782]'
-                          : 'border-[#D4B06A]/18 bg-[#121626] text-[#B8BAC6]'
+                          ? 'border-[#D4B06A] bg-[#1A2138]/85 text-[#E6C782]'
+                          : 'glass-pill text-[#B8BAC6]'
                       }`}
                     >
                       {ink.label}
@@ -1064,10 +1064,10 @@ export function GiftStudioSection({
                       key={h}
                       type="button"
                       onClick={() => setHeadline(h)}
-                      className={`cursor-pointer border px-3 py-1.5 text-xs ${
+                      className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs transition-colors ${
                         headline === h
-                          ? 'border-[#D4B06A] bg-[#1A2138] text-[#E6C782]'
-                          : 'border-[#D4B06A]/16 bg-[#121626] text-[#B8BAC6]'
+                          ? 'border-[#D4B06A] bg-[#1A2138]/85 text-[#E6C782]'
+                          : 'glass-pill text-[#B8BAC6]'
                       }`}
                     >
                       {h}
@@ -1084,7 +1084,7 @@ export function GiftStudioSection({
                   <select
                     value={salutation}
                     onChange={(e) => setSalutation(e.target.value)}
-                    className="w-full border border-[#D4B06A]/25 bg-[#090B12] px-2.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                    className="glass-input w-full rounded-xl px-2.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
                   >
                     <option value="Dear">Dear</option>
                     <option value="Dearest">Dearest</option>
@@ -1101,7 +1101,7 @@ export function GiftStudioSection({
                     value={recipient}
                     onChange={(e) => setRecipient(e.target.value)}
                     maxLength={40}
-                    className="w-full border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                    className="glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
                   />
                 </div>
               </div>
@@ -1115,7 +1115,7 @@ export function GiftStudioSection({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   maxLength={90}
-                  className="w-full resize-none border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                  className="glass-input w-full resize-none rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
                 />
               </div>
 
@@ -1128,7 +1128,7 @@ export function GiftStudioSection({
                   value={cardMessage}
                   onChange={(e) => setCardMessage(e.target.value)}
                   maxLength={280}
-                  className="w-full resize-none border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2.5 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                  className="glass-input w-full resize-none rounded-xl px-3.5 py-2.5 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
                 />
               </div>
 
@@ -1140,7 +1140,7 @@ export function GiftStudioSection({
                   <select
                     value={signoff}
                     onChange={(e) => setSignoff(e.target.value)}
-                    className="w-full border border-[#D4B06A]/25 bg-[#090B12] px-2.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                    className="glass-input w-full rounded-xl px-2.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
                   >
                     <option value="Yours sincerely,">Yours sincerely,</option>
                     <option value="With warmest wishes,">With warmest wishes,</option>
@@ -1157,7 +1157,7 @@ export function GiftStudioSection({
                     value={sender}
                     onChange={(e) => setSender(e.target.value)}
                     maxLength={36}
-                    className="w-full border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                    className="glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
                   />
                 </div>
               </div>

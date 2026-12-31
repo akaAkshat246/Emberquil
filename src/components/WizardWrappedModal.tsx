@@ -135,7 +135,7 @@ export function WizardWrappedModal({ wizardName, onClose }: WizardWrappedModalPr
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-9"
+        className="glass-modal animate-modal-in w-full max-w-xl rounded-3xl p-6 sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -149,7 +149,7 @@ export function WizardWrappedModal({ wizardName, onClose }: WizardWrappedModalPr
 
         {!blend ? (
           <div className="mt-5">
-            <div className="mb-5 h-1 w-full bg-[#1B2136]">
+            <div className="mb-5 h-1.5 w-full overflow-hidden rounded-full bg-[#1B2136]">
               <div
                 className="h-full bg-[#D4B06A] transition-all duration-300"
                 style={{ width: `${((step + 1) / PROMPTS.length) * 100}%` }}
@@ -164,7 +164,7 @@ export function WizardWrappedModal({ wizardName, onClose }: WizardWrappedModalPr
                   key={opt.label}
                   type="button"
                   onClick={() => pick(opt)}
-                  className="cursor-pointer border border-[#D4B06A]/22 bg-[#121626] px-5 py-3.5 text-left font-serif text-base text-[#F4F1EA] transition-colors hover:border-[#D4B06A] hover:bg-[#192038]"
+                  className="glass-card cursor-pointer rounded-2xl px-5 py-3.5 text-left font-serif text-base text-[#F4F1EA] transition-all hover:-translate-y-0.5 hover:border-[#D4B06A] hover:bg-[#192038]/80"
                 >
                   {opt.label}
                 </button>

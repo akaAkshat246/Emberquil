@@ -165,7 +165,7 @@ export function OwleryModal({ defaultSender, onDispatch, onClose }: OwleryModalP
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-9"
+        className="glass-modal animate-modal-in w-full max-w-xl rounded-3xl p-6 sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -197,7 +197,7 @@ export function OwleryModal({ defaultSender, onDispatch, onClose }: OwleryModalP
                     setTitle(p.title);
                     setMessage(p.body);
                   }}
-                  className="cursor-pointer border border-[#D4B06A]/22 bg-[#121626] px-2.5 py-1 text-[11px] text-[#E6C782] hover:border-[#D4B06A]"
+                  className="glass-pill cursor-pointer rounded-full px-3 py-1 text-[11px] text-[#E6C782] hover:border-[#D4B06A]"
                 >
                   {p.title}
                 </button>
@@ -211,7 +211,7 @@ export function OwleryModal({ defaultSender, onDispatch, onClose }: OwleryModalP
                 onChange={(e) => setRecipient(e.target.value)}
                 placeholder="Recipient"
                 maxLength={48}
-                className="border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                className="glass-input rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
               />
               <input
                 type="text"
@@ -219,7 +219,7 @@ export function OwleryModal({ defaultSender, onDispatch, onClose }: OwleryModalP
                 onChange={(e) => setSender(e.target.value)}
                 placeholder="Sender"
                 maxLength={48}
-                className="border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                className="glass-input rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
               />
             </div>
 
@@ -229,10 +229,10 @@ export function OwleryModal({ defaultSender, onDispatch, onClose }: OwleryModalP
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Letter Heading"
               maxLength={80}
-              className="mt-4 w-full border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+              className="glass-input mt-4 w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
             />
 
-            <div ref={sheetRef} className="parchment-sheet mt-4 p-4">
+            <div ref={sheetRef} className="parchment-sheet mt-4 rounded-2xl p-4">
               <textarea
                 rows={4}
                 value={message}
@@ -263,7 +263,7 @@ export function OwleryModal({ defaultSender, onDispatch, onClose }: OwleryModalP
 
               <button
                 type="submit"
-                className="inline-flex cursor-pointer items-center gap-2 bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase hover:bg-[#E6C782]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase hover:bg-[#E6C782]"
               >
                 <Feather className="h-4 w-4" />
                 <span>Seal &amp; Dispatch</span>
@@ -277,7 +277,7 @@ export function OwleryModal({ defaultSender, onDispatch, onClose }: OwleryModalP
             <div ref={sheetRef} className="parchment-sheet absolute h-32 w-64 origin-center opacity-80" />
             <div
               ref={envelopeRef}
-              className="relative flex h-44 w-72 flex-col items-center justify-center border border-[#D4B06A]/55 bg-[radial-gradient(circle_at_50%_30%,#271F17_0%,#14121B_72%)] shadow-2xl"
+              className="relative flex h-44 w-72 flex-col items-center justify-center rounded-2xl border border-[#D4B06A]/55 bg-[radial-gradient(circle_at_50%_30%,#271F17_0%,#14121B_72%)] shadow-2xl"
             >
               <p className="text-[10px] tracking-[0.24em] text-[#E6C782] uppercase">
                 To {recipient}

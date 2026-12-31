@@ -75,7 +75,7 @@ export function QuizzesSection({
                 <article
                   key={quiz.id}
                   data-reveal-card
-                  className="flex flex-col justify-between gap-4 border border-[#D4B06A]/18 bg-[#0D101B] p-6 sm:flex-row sm:items-center"
+                  className="glass-card flex flex-col justify-between gap-4 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4B06A]/45 sm:flex-row sm:items-center"
                 >
                   <div>
                     <p className="text-[10px] tracking-[0.2em] text-[#D4B06A] uppercase">
@@ -97,7 +97,7 @@ export function QuizzesSection({
                   <button
                     type="button"
                     onClick={() => startQuiz(quiz)}
-                    className="shrink-0 cursor-pointer border border-[#D4B06A]/50 px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#E6C782] uppercase hover:bg-[#192038]"
+                    className="glass-pill shrink-0 cursor-pointer rounded-full px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#E6C782] uppercase transition-colors hover:bg-[#192038]"
                   >
                     {record ? 'Replay' : 'Play Quiz'}
                   </button>
@@ -107,7 +107,7 @@ export function QuizzesSection({
           </div>
 
           {/* Daily 2027 Poll */}
-          <div data-reveal className="border border-[#D4B06A]/24 bg-[#0D101B] p-7">
+          <div data-reveal className="glass-panel rounded-3xl p-7">
             <p className="text-[10px] font-medium tracking-[0.24em] text-[#D4B06A] uppercase">
               Community Poll · New Year’s Eve 2027
             </p>
@@ -124,10 +124,10 @@ export function QuizzesSection({
                     key={opt.id}
                     type="button"
                     onClick={() => onVotePoll(opt.id)}
-                    className={`relative w-full cursor-pointer overflow-hidden border px-4 py-3 text-left transition-colors ${
+                    className={`relative w-full cursor-pointer overflow-hidden rounded-2xl border px-4 py-3 text-left transition-all ${
                       chosen
-                        ? 'border-[#D4B06A] bg-[#171E33]'
-                        : 'border-[#D4B06A]/18 bg-[#121626] hover:border-[#D4B06A]/50'
+                        ? 'border-[#D4B06A] bg-[#171E33]/80'
+                        : 'glass-card hover:border-[#D4B06A]/50'
                     }`}
                   >
                     {pollVoteId && (
@@ -162,7 +162,7 @@ export function QuizzesSection({
           onClick={() => setActiveQuiz(null)}
         >
           <div
-            className="w-full max-w-xl border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-9"
+            className="glass-modal animate-modal-in w-full max-w-xl rounded-3xl p-6 sm:p-9"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -191,10 +191,10 @@ export function QuizzesSection({
                   {activeQuiz.questions[qIndex].options.map((option, idx) => {
                     const isCorrect = idx === activeQuiz.questions[qIndex].correctIndex;
                     const isSelected = selected === idx;
-                    let cls = 'border-[#D4B06A]/22 bg-[#121626] text-[#E6E3DC] hover:border-[#D4B06A]/55';
+                    let cls = 'glass-card text-[#E6E3DC] hover:border-[#D4B06A]/55';
                     if (selected !== null) {
-                      if (isCorrect) cls = 'border-[#54A87F] bg-[#142D23] text-[#F4F1EA]';
-                      else if (isSelected) cls = 'border-[#C54A3D] bg-[#2C1616] text-[#F4F1EA]';
+                      if (isCorrect) cls = 'border-[#54A87F] bg-[#142D23]/85 text-[#F4F1EA]';
+                      else if (isSelected) cls = 'border-[#C54A3D] bg-[#2C1616]/85 text-[#F4F1EA]';
                     }
                     return (
                       <button
@@ -202,7 +202,7 @@ export function QuizzesSection({
                         type="button"
                         disabled={selected !== null}
                         onClick={() => handleAnswer(idx)}
-                        className={`w-full cursor-pointer border px-4 py-3 text-left text-sm transition-colors ${cls}`}
+                        className={`w-full cursor-pointer rounded-2xl border px-4 py-3 text-left text-sm transition-colors ${cls}`}
                       >
                         {option}
                       </button>
@@ -217,7 +217,7 @@ export function QuizzesSection({
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="mt-4 cursor-pointer bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase"
+                      className="mt-4 cursor-pointer rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase transition-colors hover:bg-[#E6C782]"
                     >
                       {qIndex + 1 < activeQuiz.questions.length ? 'Next Question' : 'View Score'}
                     </button>
@@ -236,7 +236,7 @@ export function QuizzesSection({
                 <button
                   type="button"
                   onClick={() => setActiveQuiz(null)}
-                  className="mt-6 cursor-pointer bg-[#D4B06A] px-6 py-3 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase"
+                  className="mt-6 cursor-pointer rounded-full bg-[#D4B06A] px-6 py-3 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase transition-colors hover:bg-[#E6C782]"
                 >
                   Return to Hub
                 </button>

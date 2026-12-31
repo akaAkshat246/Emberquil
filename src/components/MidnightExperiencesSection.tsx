@@ -129,10 +129,12 @@ export function SpellsPageSection({ onOpenExperience }: SpellsPageSectionProps) 
                 data-reveal-card
                 type="button"
                 onClick={() => onOpenExperience(item.id)}
-                className="group flex cursor-pointer flex-col border border-[#D4B06A]/22 bg-[#0B1020]/62 p-6 text-left backdrop-blur-md transition-colors hover:border-[#D4B06A]/60 hover:bg-[#131A30]/78"
+                className="glass-card group flex cursor-pointer flex-col rounded-3xl p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#D4B06A]/60 hover:bg-[#131A30]/75"
               >
-                <Icon className="h-5 w-5 text-[#D4B06A]" />
-                <span className="mt-3.5 text-[10px] tracking-[0.2em] text-[#D4B06A] uppercase">
+                <div className="glass-pill inline-flex h-10 w-10 items-center justify-center rounded-2xl text-[#D4B06A]">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <span className="mt-4 text-[10px] tracking-[0.2em] text-[#D4B06A] uppercase">
                   {item.kicker}
                 </span>
                 <span className="mt-1.5 font-display text-xl font-semibold text-[#F4F1EA]">

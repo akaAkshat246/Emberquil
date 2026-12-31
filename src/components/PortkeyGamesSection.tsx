@@ -28,9 +28,9 @@ export function PortkeyGamesSection() {
             <article
               key={game.id}
               data-reveal-card
-              className="group flex flex-col border border-[#D4B06A]/18 bg-[#0D101B] transition-colors hover:border-[#D4B06A]/45"
+              className="glass-card group flex flex-col overflow-hidden rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:border-[#D4B06A]/50"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#121626]">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#121626]/60">
                 {game.image && (
                   <img
                     src={game.image}
@@ -39,7 +39,7 @@ export function PortkeyGamesSection() {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D101B] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D101B]/90 via-transparent to-transparent" />
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-[10px] tracking-[0.18em] text-[#D4B06A] uppercase">
@@ -70,7 +70,7 @@ export function PortkeyGamesSection() {
           onClick={() => setSelected(null)}
         >
           <div
-            className="w-full max-w-xl border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-9"
+            className="glass-modal animate-modal-in w-full max-w-xl rounded-3xl p-6 sm:p-9"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">

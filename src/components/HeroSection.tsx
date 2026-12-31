@@ -63,17 +63,21 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
       });
 
       if (castleRef.current) {
-        gsap.to(castleRef.current, {
-          yPercent: 12,
-          scale: 1.07,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
+        gsap.fromTo(
+          castleRef.current,
+          { yPercent: -4, scale: 1.04 },
+          {
+            yPercent: 6,
+            scale: 1.1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
           },
-        });
+        );
       }
     }, sectionRef);
 
@@ -95,7 +99,7 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
           src={IMAGES.heroCastle}
           alt="Hogwarts Castle illuminated beneath a stormy midnight sky for New Year 2027"
           referrerPolicy="no-referrer"
-          className="h-full w-full object-cover object-center opacity-52 mix-blend-screen will-change-transform"
+          className="absolute -top-[10%] left-0 h-[120%] w-full object-cover object-center opacity-52 mix-blend-screen will-change-transform"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#060914]/38 via-[#060914]/18 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_28%,#060914_96%)] opacity-45" />
@@ -132,7 +136,7 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
         {/* Live 2027 Countdown */}
         <div
           data-hero-countdown
-          className="mt-10 border-y border-[#D4B06A]/28 px-6 py-5 sm:px-10"
+          className="glass-panel mt-10 rounded-3xl px-7 py-5 sm:px-11 sm:py-6"
         >
           {countdown.arrived ? (
             <p className="font-display text-2xl font-semibold tracking-[0.14em] text-[#E6C782] uppercase sm:text-3xl">
@@ -179,7 +183,7 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
             data-hero-cta
             type="button"
             onClick={() => onNavigate('/studio')}
-            className="inline-flex cursor-pointer items-center gap-2.5 bg-[#D4B06A] px-7 py-3.5 font-display text-xs font-semibold tracking-[0.18em] text-[#090B12] uppercase transition-colors hover:bg-[#E6C782]"
+            className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#D4B06A] px-7 py-3.5 font-display text-xs font-semibold tracking-[0.18em] text-[#090B12] uppercase shadow-[0_12px_32px_-8px_rgba(212,176,106,0.5)] transition-all hover:scale-[1.02] hover:bg-[#E6C782]"
           >
             <Flower2 className="h-4 w-4" />
             <span>Make for yourself</span>
@@ -189,7 +193,7 @@ export function HeroSection({ passport, onOpenModal, onNavigate }: HeroSectionPr
             data-hero-cta
             type="button"
             onClick={() => onOpenModal(passport.house ? 'passport' : 'sorting')}
-            className="inline-flex cursor-pointer items-center gap-2.5 border border-[#F4F1EA]/38 bg-[#0D101B]/65 px-7 py-3.5 font-display text-xs font-semibold tracking-[0.18em] text-[#F4F1EA] uppercase backdrop-blur-sm transition-colors hover:border-[#D4B06A] hover:text-[#E6C782]"
+            className="glass-pill inline-flex cursor-pointer items-center gap-2.5 rounded-full px-7 py-3.5 font-display text-xs font-semibold tracking-[0.18em] text-[#F4F1EA] uppercase transition-all hover:scale-[1.02] hover:border-[#D4B06A] hover:text-[#E6C782]"
           >
             <span>{passport.house ? 'Open Wizarding Passport' : 'Begin Sorting Ceremony'}</span>
           </button>

@@ -44,10 +44,10 @@ export function NewsSection({ bookmarkedIds, onToggleBookmark }: NewsSectionProp
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`cursor-pointer border px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase transition-colors ${
+                className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[11px] tracking-[0.12em] uppercase transition-all ${
                   category === cat
                     ? 'border-[#D4B06A] bg-[#D4B06A] text-[#090B12]'
-                    : 'border-[#D4B06A]/22 bg-[#0E1220] text-[#C6C4BE] hover:border-[#D4B06A]/55'
+                    : 'glass-pill text-[#C6C4BE] hover:border-[#D4B06A]/55'
                 }`}
               >
                 {cat}
@@ -60,7 +60,7 @@ export function NewsSection({ bookmarkedIds, onToggleBookmark }: NewsSectionProp
         {lead && (
           <article
             data-reveal
-            className="mt-12 grid overflow-hidden border border-[#D4B06A]/22 bg-[#0D101B] lg:grid-cols-[1.25fr_1fr]"
+            className="glass-panel mt-12 grid overflow-hidden rounded-3xl lg:grid-cols-[1.25fr_1fr]"
           >
             <div className="relative min-h-[18rem] bg-[#121626]">
               {lead.image && (
@@ -88,7 +88,7 @@ export function NewsSection({ bookmarkedIds, onToggleBookmark }: NewsSectionProp
                 <button
                   type="button"
                   onClick={() => setActiveArticle(lead)}
-                  className="cursor-pointer border border-[#D4B06A]/50 px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#E6C782] uppercase hover:bg-[#192038]"
+                  className="glass-pill cursor-pointer rounded-full px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#E6C782] uppercase transition-colors hover:bg-[#192038]"
                 >
                   Read Dispatch
                 </button>
@@ -118,7 +118,7 @@ export function NewsSection({ bookmarkedIds, onToggleBookmark }: NewsSectionProp
                 <article
                   key={article.id}
                   data-reveal-card
-                  className="flex flex-col border border-[#D4B06A]/18 bg-[#0D101B] transition-colors hover:border-[#D4B06A]/45"
+                  className="glass-card flex flex-col overflow-hidden rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:border-[#D4B06A]/50"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#121626]">
                     {article.image && (
@@ -172,7 +172,7 @@ export function NewsSection({ bookmarkedIds, onToggleBookmark }: NewsSectionProp
           onClick={() => setActiveArticle(null)}
         >
           <div
-            className="max-h-[88vh] w-full max-w-2xl overflow-y-auto border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-10"
+            className="glass-modal animate-modal-in max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-10"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -195,7 +195,7 @@ export function NewsSection({ bookmarkedIds, onToggleBookmark }: NewsSectionProp
               By {activeArticle.author} · {activeArticle.readTime}
             </p>
             {activeArticle.image && (
-              <div className="mt-6 aspect-[16/9] overflow-hidden bg-[#121626]">
+              <div className="mt-6 aspect-[16/9] overflow-hidden rounded-2xl bg-[#121626]">
                 <img
                   src={activeArticle.image}
                   alt={activeArticle.title}

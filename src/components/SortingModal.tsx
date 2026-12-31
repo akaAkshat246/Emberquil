@@ -80,7 +80,7 @@ export function SortingModal({ currentHouse, wizardName = 'Hogwarts Student', on
       onClick={onClose}
     >
       <div
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-9"
+        className="glass-modal animate-modal-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -94,7 +94,7 @@ export function SortingModal({ currentHouse, wizardName = 'Hogwarts Student', on
 
         {!result ? (
           <div className="mt-6">
-            <div className="mb-6 h-1 w-full bg-[#1B2136]">
+            <div className="mb-6 h-1.5 w-full overflow-hidden rounded-full bg-[#1B2136]">
               <div
                 className="h-full bg-[#D4B06A] transition-all duration-300"
                 style={{ width: `${((step + 1) / SORTING_QUESTIONS.length) * 100}%` }}
@@ -110,7 +110,7 @@ export function SortingModal({ currentHouse, wizardName = 'Hogwarts Student', on
                   key={opt.label}
                   type="button"
                   onClick={() => pick(opt.weights)}
-                  className="cursor-pointer border border-[#D4B06A]/22 bg-[#121626] px-5 py-4 text-left font-serif text-base text-[#EAE6DE] transition-colors hover:border-[#D4B06A] hover:bg-[#192038]"
+                  className="glass-card cursor-pointer rounded-2xl px-5 py-4 text-left font-serif text-base text-[#EAE6DE] transition-all hover:-translate-y-0.5 hover:border-[#D4B06A] hover:bg-[#192038]/80"
                 >
                   {opt.label}
                 </button>
@@ -129,7 +129,7 @@ export function SortingModal({ currentHouse, wizardName = 'Hogwarts Student', on
                 /* 9:16 Vertical Stories Preview Card */
                 <div
                   data-crest-reveal
-                  className="relative flex aspect-[9/16] w-full max-w-[270px] flex-col items-center justify-between overflow-hidden border p-6 shadow-2xl"
+                  className="relative flex aspect-[9/16] w-full max-w-[270px] flex-col items-center justify-between overflow-hidden rounded-3xl border p-6 shadow-2xl"
                   style={{
                     borderColor: `${house.accentHex}AA`,
                     background: `radial-gradient(ellipse at 50% 30%, ${house.accentHex}40 0%, #0D111E 56%, #06080E 100%)`,

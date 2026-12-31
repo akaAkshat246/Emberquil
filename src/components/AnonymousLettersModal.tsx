@@ -250,7 +250,7 @@ export function AnonymousLettersModal({
       onClick={onClose}
     >
       <div
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-9"
+        className="glass-modal animate-modal-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -262,11 +262,11 @@ export function AnonymousLettersModal({
           </button>
         </div>
 
-        <div className="mt-4 inline-flex border border-[#D4B06A]/25 bg-[#090B12] p-1">
+        <div className="glass-pill mt-4 inline-flex rounded-full p-1">
           <button
             type="button"
             onClick={() => setTab('send')}
-            className={`cursor-pointer px-4 py-1.5 text-xs uppercase tracking-[0.12em] ${
+            className={`cursor-pointer rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.12em] transition-colors ${
               tab === 'send' ? 'bg-[#D4B06A] text-[#090B12]' : 'text-[#C6C4BE]'
             }`}
           >
@@ -275,7 +275,7 @@ export function AnonymousLettersModal({
           <button
             type="button"
             onClick={() => setTab('open')}
-            className={`cursor-pointer px-4 py-1.5 text-xs uppercase tracking-[0.12em] ${
+            className={`cursor-pointer rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.12em] transition-colors ${
               tab === 'open' ? 'bg-[#D4B06A] text-[#090B12]' : 'text-[#C6C4BE]'
             }`}
           >
@@ -286,12 +286,12 @@ export function AnonymousLettersModal({
         {tab === 'send' && (
           <form onSubmit={handleSend} className="mt-5 space-y-4">
             {!user && (
-              <div className="flex items-center justify-between gap-3 border border-[#D4B06A]/28 bg-[#121626] p-3.5 text-xs text-[#E6E3DC]">
+              <div className="glass-card flex items-center justify-between gap-3 rounded-2xl p-3.5 text-xs text-[#E6E3DC]">
                 <span>Google Sign-In is required to send anonymous letters (keeps the community safe).</span>
                 <button
                   type="button"
                   onClick={signInWithGoogle}
-                  className="shrink-0 cursor-pointer bg-[#D4B06A] px-3.5 py-1.5 font-semibold text-[#090B12]"
+                  className="shrink-0 cursor-pointer rounded-full bg-[#D4B06A] px-3.5 py-1.5 font-semibold text-[#090B12]"
                 >
                   Sign In
                 </button>
@@ -304,7 +304,7 @@ export function AnonymousLettersModal({
               onChange={(e) => setRecipientLabel(e.target.value)}
               maxLength={48}
               placeholder="Recipient name or nickname"
-              className="w-full border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+              className="glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
             />
 
             <textarea
@@ -313,19 +313,19 @@ export function AnonymousLettersModal({
               onChange={(e) => setMessage(e.target.value)}
               maxLength={500}
               placeholder="Write your kind anonymous wish for 2027..."
-              className="w-full resize-none border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2.5 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+              className="glass-input w-full resize-none rounded-xl px-3.5 py-2.5 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
             />
 
             <div className="grid gap-2.5 sm:grid-cols-3">
-              <input value={hint1} onChange={(e) => setHint1(e.target.value)} maxLength={120} placeholder="Hint 1" className="border border-[#D4B06A]/22 bg-[#090B12] px-3 py-2 text-xs text-[#F4F1EA] outline-none focus:border-[#D4B06A]" />
-              <input value={hint2} onChange={(e) => setHint2(e.target.value)} maxLength={120} placeholder="Hint 2" className="border border-[#D4B06A]/22 bg-[#090B12] px-3 py-2 text-xs text-[#F4F1EA] outline-none focus:border-[#D4B06A]" />
-              <input value={hint3} onChange={(e) => setHint3(e.target.value)} maxLength={120} placeholder="Hint 3" className="border border-[#D4B06A]/22 bg-[#090B12] px-3 py-2 text-xs text-[#F4F1EA] outline-none focus:border-[#D4B06A]" />
+              <input value={hint1} onChange={(e) => setHint1(e.target.value)} maxLength={120} placeholder="Hint 1" className="glass-input rounded-xl px-3 py-2 text-xs text-[#F4F1EA] outline-none focus:border-[#D4B06A]" />
+              <input value={hint2} onChange={(e) => setHint2(e.target.value)} maxLength={120} placeholder="Hint 2" className="glass-input rounded-xl px-3 py-2 text-xs text-[#F4F1EA] outline-none focus:border-[#D4B06A]" />
+              <input value={hint3} onChange={(e) => setHint3(e.target.value)} maxLength={120} placeholder="Hint 3" className="glass-input rounded-xl px-3 py-2 text-xs text-[#F4F1EA] outline-none focus:border-[#D4B06A]" />
             </div>
 
             <div className="grid gap-2.5 sm:grid-cols-3">
-              <input value={decoy1} onChange={(e) => setDecoy1(e.target.value)} maxLength={40} placeholder="Decoy Name 1" className="border border-[#D4B06A]/18 bg-[#090B12] px-3 py-2 text-xs text-[#B8BAC6] outline-none" />
-              <input value={decoy2} onChange={(e) => setDecoy2(e.target.value)} maxLength={40} placeholder="Decoy Name 2" className="border border-[#D4B06A]/18 bg-[#090B12] px-3 py-2 text-xs text-[#B8BAC6] outline-none" />
-              <input value={decoy3} onChange={(e) => setDecoy3(e.target.value)} maxLength={40} placeholder="Decoy Name 3" className="border border-[#D4B06A]/18 bg-[#090B12] px-3 py-2 text-xs text-[#B8BAC6] outline-none" />
+              <input value={decoy1} onChange={(e) => setDecoy1(e.target.value)} maxLength={40} placeholder="Decoy Name 1" className="glass-input rounded-xl px-3 py-2 text-xs text-[#B8BAC6] outline-none" />
+              <input value={decoy2} onChange={(e) => setDecoy2(e.target.value)} maxLength={40} placeholder="Decoy Name 2" className="glass-input rounded-xl px-3 py-2 text-xs text-[#B8BAC6] outline-none" />
+              <input value={decoy3} onChange={(e) => setDecoy3(e.target.value)} maxLength={40} placeholder="Decoy Name 3" className="glass-input rounded-xl px-3 py-2 text-xs text-[#B8BAC6] outline-none" />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -346,7 +346,7 @@ export function AnonymousLettersModal({
               <button
                 type="submit"
                 disabled={sending}
-                className="cursor-pointer bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase"
+                className="cursor-pointer rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase"
               >
                 {sending ? 'Sealing...' : user ? 'Seal Anonymous Letter' : 'Sign In & Send'}
               </button>

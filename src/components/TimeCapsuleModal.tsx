@@ -124,7 +124,7 @@ export function TimeCapsuleModal({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-9"
+        className="glass-modal animate-modal-in max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -144,9 +144,9 @@ export function TimeCapsuleModal({ onClose }: { onClose: () => void }) {
         </p>
 
         {!user && (
-          <div className="mt-4 flex items-center justify-between gap-3 border border-[#D4B06A]/22 bg-[#121626] p-3 text-xs text-[#C6C4BE]">
+          <div className="glass-card mt-4 flex items-center justify-between gap-3 rounded-2xl p-3.5 text-xs text-[#C6C4BE]">
             <span>Sign in with Google to store your 2028 vault safely across devices.</span>
-            <button type="button" onClick={signInWithGoogle} className="shrink-0 cursor-pointer bg-[#D4B06A] px-3 py-1.5 font-semibold text-[#090B12]">
+            <button type="button" onClick={signInWithGoogle} className="shrink-0 cursor-pointer rounded-full bg-[#D4B06A] px-3.5 py-1.5 font-semibold text-[#090B12]">
               Sign In
             </button>
           </div>
@@ -158,7 +158,7 @@ export function TimeCapsuleModal({ onClose }: { onClose: () => void }) {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             maxLength={64}
-            className="w-full border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+            className="glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
           />
           <textarea
             rows={4}
@@ -166,7 +166,7 @@ export function TimeCapsuleModal({ onClose }: { onClose: () => void }) {
             onChange={(e) => setMessage(e.target.value)}
             maxLength={1200}
             placeholder="What do you hope you feel proud of on 1 January 2028?"
-            className="w-full resize-none border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2.5 font-serif text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+            className="glass-input w-full resize-none rounded-xl px-3.5 py-2.5 font-serif text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
           />
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex gap-2">
@@ -186,7 +186,7 @@ export function TimeCapsuleModal({ onClose }: { onClose: () => void }) {
             <button
               type="submit"
               disabled={saving || !message.trim()}
-              className="inline-flex cursor-pointer items-center gap-2 bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase disabled:opacity-45"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase disabled:opacity-45"
             >
               <Lock className="h-3.5 w-3.5" />
               <span>{saving ? 'Locking...' : user ? 'Lock Until 2028' : 'Sign In & Lock'}</span>
@@ -202,7 +202,7 @@ export function TimeCapsuleModal({ onClose }: { onClose: () => void }) {
             {items.map((item) => {
               const status = formatRemaining(item.unlockAt);
               return (
-                <div key={item.id} className="border border-[#D4B06A]/18 bg-[#090B12] p-4">
+                <div key={item.id} className="glass-card rounded-2xl p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <RealisticWaxSeal colorId={item.sealColor} label="28" className="h-9 w-9 shrink-0" />

@@ -44,13 +44,13 @@ export function FactFilesSection() {
           </div>
 
           <div className="relative w-full max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9EA1AE]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9EA1AE]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search archive..."
-              className="w-full border border-[#D4B06A]/25 bg-[#0D101B] py-2.5 pl-9 pr-3 text-sm text-[#F4F1EA] placeholder-[#7B7F8E] outline-none focus:border-[#D4B06A]"
+              className="glass-input w-full rounded-full py-2.5 pl-10 pr-4 text-sm text-[#F4F1EA] placeholder-[#7B7F8E] outline-none focus:border-[#D4B06A]"
             />
           </div>
         </div>
@@ -61,10 +61,10 @@ export function FactFilesSection() {
               key={cat}
               type="button"
               onClick={() => setCategory(cat)}
-              className={`cursor-pointer border px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase transition-colors ${
+              className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[11px] tracking-[0.12em] uppercase transition-all ${
                 category === cat
                   ? 'border-[#D4B06A] bg-[#D4B06A] text-[#090B12]'
-                  : 'border-[#D4B06A]/20 bg-[#0D101B] text-[#C6C4BE] hover:border-[#D4B06A]/55'
+                  : 'glass-pill text-[#C6C4BE] hover:border-[#D4B06A]/55'
               }`}
             >
               {cat}
@@ -79,7 +79,7 @@ export function FactFilesSection() {
               data-reveal-card
               type="button"
               onClick={() => setSelected(item)}
-              className="flex cursor-pointer flex-col border border-[#D4B06A]/18 bg-[#0D101B] p-5 text-left transition-colors hover:border-[#D4B06A]/50 hover:bg-[#121626]"
+              className="glass-card flex cursor-pointer flex-col rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4B06A]/50 hover:bg-[#121626]/75"
             >
               <span className="text-[10px] tracking-[0.2em] text-[#D4B06A] uppercase">
                 {item.accession} · {item.category}
@@ -107,7 +107,7 @@ export function FactFilesSection() {
           onClick={() => setSelected(null)}
         >
           <div
-            className="w-full max-w-lg border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-8"
+            className="glass-modal animate-modal-in w-full max-w-lg rounded-3xl p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">

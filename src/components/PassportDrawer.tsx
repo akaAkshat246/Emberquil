@@ -80,7 +80,7 @@ export function PassportDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-[#06080F]/75 backdrop-blur-sm" onClick={onClose}>
       <aside
-        className="flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-[#D4B06A]/28 bg-[#0B0E18] p-6 sm:p-7"
+        className="glass-modal animate-modal-in flex h-full w-full max-w-md flex-col overflow-y-auto rounded-l-3xl border-y-0 border-r-0 p-6 sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
@@ -93,7 +93,7 @@ export function PassportDrawer({
         </div>
 
         {/* Account Sign-In / Sign-Out */}
-        <div className="mt-5 flex items-center justify-between gap-3 border border-[#D4B06A]/22 bg-[#121626] px-4 py-3">
+        <div className="glass-card mt-5 flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
           {user ? (
             <>
               <div className="flex min-w-0 items-center gap-2.5">
@@ -123,7 +123,7 @@ export function PassportDrawer({
               <button
                 type="button"
                 onClick={signOutUser}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-1 border border-[#D4B06A]/30 px-2.5 py-1.5 text-[11px] text-[#E6C782] hover:bg-[#1B2138]"
+                className="glass-pill inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-[11px] text-[#E6C782] hover:bg-[#1B2138]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign Out</span>
@@ -137,7 +137,7 @@ export function PassportDrawer({
               <button
                 type="button"
                 onClick={signInWithGoogle}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 bg-[#D4B06A] px-3 py-1.5 text-[11px] font-semibold text-[#090B12] hover:bg-[#E6C782]"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#D4B06A] px-3.5 py-1.5 text-[11px] font-semibold text-[#090B12] hover:bg-[#E6C782]"
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Sign In</span>
@@ -147,11 +147,11 @@ export function PassportDrawer({
         </div>
 
         {/* Drawer Tabs */}
-        <div className="mt-4 grid grid-cols-2 border border-[#D4B06A]/22 bg-[#0E1220] p-1">
+        <div className="glass-pill mt-4 grid grid-cols-2 rounded-full p-1">
           <button
             type="button"
             onClick={() => setDrawerTab('passport')}
-            className={`cursor-pointer py-2 font-display text-[11px] font-semibold tracking-[0.14em] uppercase ${
+            className={`cursor-pointer rounded-full py-2 font-display text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
               drawerTab === 'passport' ? 'bg-[#D4B06A] text-[#090B12]' : 'text-[#C6C4BE]'
             }`}
           >
@@ -160,7 +160,7 @@ export function PassportDrawer({
           <button
             type="button"
             onClick={() => setDrawerTab('inbox')}
-            className={`cursor-pointer py-2 font-display text-[11px] font-semibold tracking-[0.14em] uppercase ${
+            className={`cursor-pointer rounded-full py-2 font-display text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
               drawerTab === 'inbox' ? 'bg-[#D4B06A] text-[#090B12]' : 'text-[#C6C4BE]'
             }`}
           >

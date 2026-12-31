@@ -64,10 +64,10 @@ export function Header({ currentRoute, passport, onNavigate, onOpenModal }: Head
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#D4B06A]/18 bg-[#060914]/78 backdrop-blur-md'
-          : 'border-b border-transparent bg-gradient-to-b from-[#060914]/72 to-transparent'
+          ? 'border-[#D4B06A]/18 bg-[#060914]/80 backdrop-blur-md'
+          : 'border-transparent bg-gradient-to-b from-[#060914]/72 to-transparent'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -134,8 +134,8 @@ export function Header({ currentRoute, passport, onNavigate, onOpenModal }: Head
             </button>
 
             {discoverOpen && (
-              <div className="absolute left-1/2 top-full mt-4 w-[28rem] -translate-x-1/2 border border-[#D4B06A]/25 bg-[#090E1D]/96 p-4 shadow-2xl backdrop-blur-md">
-                <div className="grid grid-cols-2 gap-1.5">
+              <div className="glass-modal animate-modal-in absolute left-1/2 top-full mt-4 w-[28rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl p-3.5">
+                <div className="grid grid-cols-2 gap-2">
                   {DISCOVER_ITEMS.map((item) => (
                     <button
                       key={item.label}
@@ -148,9 +148,9 @@ export function Header({ currentRoute, passport, onNavigate, onOpenModal }: Head
                           go(item.route);
                         }
                       }}
-                      className={`cursor-pointer border px-3 py-2.5 text-left transition-colors hover:border-[#D4B06A]/35 hover:bg-[#161E36] ${
+                      className={`cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-all hover:border-[#D4B06A]/35 hover:bg-[#161E36]/75 ${
                         item.route && currentRoute === item.route
-                          ? 'border-[#D4B06A]/45 bg-[#141B30]'
+                          ? 'border-[#D4B06A]/45 bg-[#141B30]/80'
                           : 'border-transparent'
                       }`}
                     >
@@ -174,7 +174,7 @@ export function Header({ currentRoute, passport, onNavigate, onOpenModal }: Head
             type="button"
             onClick={() => onOpenModal('passport')}
             style={{ borderColor: `${houseAccent}88` }}
-            className="hidden cursor-pointer items-center gap-2 whitespace-nowrap border bg-[#0E1428]/72 px-4 py-2 font-display text-[11px] font-semibold tracking-[0.16em] text-[#F4F1EA] uppercase backdrop-blur-sm transition-colors hover:bg-[#1A223D] sm:inline-flex"
+            className="glass-pill hidden cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 font-display text-[11px] font-semibold tracking-[0.16em] text-[#F4F1EA] uppercase transition-all hover:bg-[#1A223D]/80 sm:inline-flex"
           >
             <span
               className="h-1.5 w-1.5 rounded-full"
@@ -187,7 +187,7 @@ export function Header({ currentRoute, passport, onNavigate, onOpenModal }: Head
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="cursor-pointer border border-[#D4B06A]/30 p-2 text-[#F4F1EA] lg:hidden"
+            className="glass-pill cursor-pointer rounded-xl p-2 text-[#F4F1EA] lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -196,7 +196,7 @@ export function Header({ currentRoute, passport, onNavigate, onOpenModal }: Head
 
       {/* Mobile Navigation */}
       {mobileOpen && (
-        <div className="border-b border-[#D4B06A]/20 bg-[#070B18]/95 px-4 py-5 backdrop-blur-md lg:hidden">
+        <div className="glass-modal rounded-b-2xl border-t-0 px-4 py-5 lg:hidden">
           <div className="flex flex-col gap-3">
             {[
               { label: 'Home', route: '/' as AppRoute },
@@ -227,7 +227,7 @@ export function Header({ currentRoute, passport, onNavigate, onOpenModal }: Head
                 setMobileOpen(false);
                 onOpenModal('passport');
               }}
-              className="cursor-pointer border border-[#D4B06A]/60 bg-[#151C32] px-4 py-2.5 text-center font-display text-xs font-semibold tracking-[0.16em] text-[#E6C782] uppercase"
+              className="cursor-pointer rounded-full border border-[#D4B06A]/60 bg-[#151C32]/85 px-4 py-2.5 text-center font-display text-xs font-semibold tracking-[0.16em] text-[#E6C782] uppercase"
             >
               Open Wizarding Passport
             </button>

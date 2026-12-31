@@ -194,18 +194,23 @@ export default function App() {
       }
 
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          gsap.set(el, { y: 0, opacity: 1, clearProps: 'transform,opacity' });
+          return;
+        }
         gsap.fromTo(
           el,
-          { y: 24, opacity: 0 },
+          { y: 18, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.72,
+            duration: 0.65,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
-              start: 'top 92%',
+              start: 'top 95%',
               once: true,
             },
           },
@@ -215,19 +220,24 @@ export default function App() {
       gsap.utils.toArray<HTMLElement>('[data-reveal-group]').forEach((group) => {
         const cards = group.querySelectorAll('[data-reveal-card]');
         if (cards.length === 0) return;
+        const rect = group.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          gsap.set(cards, { y: 0, opacity: 1, clearProps: 'transform,opacity' });
+          return;
+        }
         gsap.fromTo(
           cards,
-          { y: 20, opacity: 0 },
+          { y: 16, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.62,
-            stagger: 0.06,
+            duration: 0.58,
+            stagger: 0.05,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: group,
-              start: 'top 92%',
+              start: 'top 95%',
               once: true,
             },
           },
@@ -555,7 +565,7 @@ export default function App() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 border border-[#D4B06A]/55 bg-[#101424]/96 px-5 py-3 font-display text-xs tracking-[0.14em] text-[#E6C782] uppercase shadow-2xl backdrop-blur-md">
+        <div className="glass-modal animate-modal-in fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border-[#D4B06A]/55 px-6 py-3 font-display text-xs tracking-[0.14em] text-[#E6C782] uppercase">
           {toast}
         </div>
       )}

@@ -75,7 +75,7 @@ export function HomeShowcaseSection({ onNavigate }: HomeShowcaseSectionProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate(item.route)}
-                    className="group relative block cursor-pointer overflow-hidden rounded-sm shadow-[0_32px_90px_-28px_rgba(0,0,0,0.82)] md:col-span-7"
+                    className="group relative block cursor-pointer overflow-hidden rounded-3xl border border-[#D4B06A]/20 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.82)] transition-colors hover:border-[#D4B06A]/45 md:col-span-7"
                   >
                     <div className="aspect-[16/9] w-full overflow-hidden">
                       <img
@@ -102,7 +102,7 @@ export function HomeShowcaseSection({ onNavigate }: HomeShowcaseSectionProps) {
                       <button
                         type="button"
                         onClick={() => onNavigate(item.route)}
-                        className="inline-flex cursor-pointer items-center gap-2.5 bg-[#D4B06A] px-6 py-3 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase transition-colors hover:bg-[#E6C782]"
+                        className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#D4B06A] px-6 py-3 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase shadow-[0_10px_28px_-8px_rgba(212,176,106,0.45)] transition-all hover:scale-[1.02] hover:bg-[#E6C782]"
                       >
                         <span>Make for yourself</span>
                       </button>

@@ -342,7 +342,7 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
   };
 
   return (
-    <div className="overflow-hidden border border-[#D4B06A]/28 bg-[#080C18]/48 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.65)] backdrop-blur-md">
+    <div className="glass-panel overflow-hidden rounded-3xl">
       <div
         ref={skyRef}
         className="relative h-80 w-full overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,rgba(34,44,82,0.72)_0%,rgba(12,18,36,0.45)_54%,rgba(6,9,20,0.28)_100%)] sm:h-[26rem]"
@@ -358,7 +358,7 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
           type="button"
           onClick={() => setSoundOn((s) => !s)}
           aria-label={soundOn ? 'Mute fireworks sound' : 'Enable fireworks sound'}
-          className="absolute top-3 right-3 z-30 inline-flex cursor-pointer items-center gap-1.5 border border-[#D4B06A]/35 bg-[#090B12]/80 px-2.5 py-1.5 text-[10px] tracking-[0.14em] text-[#E6C782] uppercase backdrop-blur-sm hover:border-[#D4B06A]"
+          className="glass-pill absolute top-4 right-4 z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[10px] tracking-[0.14em] text-[#E6C782] uppercase hover:border-[#D4B06A]"
         >
           {soundOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
           <span>{soundOn ? 'Sound On' : 'Sound Off'}</span>
@@ -376,8 +376,8 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
           </div>
         ) : (
           lanterns.map((lantern, idx) => {
-            const left = 6 + ((idx * 19 + 11) % 86);
-            const top = 16 + ((idx * 23 + 7) % 58);
+            const left = 8 + ((idx * 19 + 11) % 76);
+            const top = 22 + ((idx * 23 + 7) % 40);
             const glow = HOUSE_GLOW[lantern.house] ?? '#F4C96B';
             return (
               <button
@@ -406,7 +406,7 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
 
         {/* Selected Lantern Wish Overlay */}
         {selected && (
-          <div className="absolute bottom-4 left-1/2 z-30 w-[90%] max-w-md -translate-x-1/2 border border-[#D4B06A]/45 bg-[#090B12]/92 px-5 py-3.5 text-center backdrop-blur-md">
+          <div className="glass-modal animate-modal-in absolute bottom-4 left-1/2 z-30 w-[90%] max-w-md -translate-x-1/2 rounded-2xl border-[#D4B06A]/45 px-5 py-3.5 text-center">
             <p className="font-serif text-sm italic text-[#F4F1EA]">“{selected.wish}”</p>
             <p className="mt-1 text-[10px] tracking-[0.18em] text-[#D4B06A] uppercase">
               — {selected.authorName}
@@ -418,7 +418,7 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
       {/* Release Lantern Bar */}
       <form
         onSubmit={handleRelease}
-        className="flex flex-col gap-3 border-t border-[#D4B06A]/18 bg-[#0A0F1F]/64 p-4 sm:flex-row sm:items-center"
+        className="flex flex-col gap-3 border-t border-[#D4B06A]/18 bg-[#0A0F1F]/55 p-4 sm:flex-row sm:items-center"
       >
         <input
           type="text"
@@ -426,13 +426,13 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
           onChange={(e) => setWishText(e.target.value)}
           maxLength={140}
           placeholder="Write a New Year 2027 wish to float in the live sky..."
-          className="flex-1 border border-[#D4B06A]/28 bg-[#060914]/65 px-3.5 py-2.5 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+          className="glass-input flex-1 rounded-full px-4 py-2.5 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
         />
         <div className="flex gap-2">
           <button
             type="submit"
             disabled={sending || !wishText.trim()}
-            className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] text-[#090B12] uppercase disabled:opacity-45"
+            className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.14em] text-[#090B12] uppercase transition-all hover:bg-[#E6C782] disabled:opacity-45"
           >
             <Send className="h-3.5 w-3.5" />
             <span>{sending ? 'Rising...' : user ? 'Release Lantern' : 'Sign In & Float'}</span>
@@ -440,7 +440,7 @@ export function LiveMidnightSky({ defaultAuthor, house }: LiveMidnightSkyProps) 
           <button
             type="button"
             onClick={triggerFireworks}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-[#D4B06A]/45 px-4 py-2.5 font-display text-xs text-[#E6C782] uppercase hover:bg-[#161D32]"
+            className="glass-pill inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 font-display text-xs text-[#E6C782] uppercase transition-colors hover:bg-[#161D32]/80"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>Fireworks</span>

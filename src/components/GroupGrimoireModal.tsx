@@ -189,7 +189,7 @@ export function GroupGrimoireModal({
       onClick={onClose}
     >
       <div
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-9"
+        className="glass-modal animate-modal-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -203,7 +203,7 @@ export function GroupGrimoireModal({
 
         {!grimoire ? (
           <div className="mt-5 space-y-6">
-            <form onSubmit={handleCreate} className="space-y-3 border border-[#D4B06A]/20 bg-[#090B12] p-5">
+            <form onSubmit={handleCreate} className="glass-card space-y-3 rounded-2xl p-5">
               <h3 className="font-display text-xl font-semibold text-[#F4F1EA]">
                 Start a New Group Grimoire
               </h3>
@@ -215,7 +215,7 @@ export function GroupGrimoireModal({
                 value={createTitle}
                 onChange={(e) => setCreateTitle(e.target.value)}
                 maxLength={64}
-                className="w-full border border-[#D4B06A]/25 bg-[#0D101B] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                className="glass-input w-full rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
               />
               <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#C6C4BE]">
                 <input
@@ -230,7 +230,7 @@ export function GroupGrimoireModal({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="cursor-pointer bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase"
+                  className="cursor-pointer rounded-full bg-[#D4B06A] px-5 py-2.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase"
                 >
                   {saving ? 'Binding...' : user ? 'Create Grimoire' : 'Sign In & Create'}
                 </button>
@@ -243,12 +243,12 @@ export function GroupGrimoireModal({
                 value={joinId}
                 onChange={(e) => setJoinId(e.target.value)}
                 placeholder="Or open shared Grimoire ID..."
-                className="flex-1 border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none"
+                className="glass-input flex-1 rounded-full px-4 py-2 text-sm text-[#F4F1EA] outline-none"
               />
               <button
                 type="button"
                 onClick={() => loadGrimoire(joinId)}
-                className="cursor-pointer border border-[#D4B06A]/45 px-4 py-2 font-display text-xs text-[#E6C782] uppercase"
+                className="glass-pill cursor-pointer rounded-full px-5 py-2 font-display text-xs text-[#E6C782] uppercase"
               >
                 Open
               </button>

@@ -229,10 +229,10 @@ export function SharedGiftViewerModal({ giftId, onClose }: SharedGiftViewerModal
       onClick={onClose}
     >
       <div
-        className={`max-h-[92vh] w-full max-w-2xl overflow-y-auto border p-6 sm:p-9 ${
+        className={`animate-modal-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border p-6 shadow-2xl backdrop-blur-xl sm:p-9 ${
           isHowler
-            ? 'border-[#C83737]/55 bg-[#1B090C]'
-            : 'border-[#D4B06A]/35 bg-[#0D101B]'
+            ? 'border-[#C83737]/55 bg-[#1B090C]/85'
+            : 'glass-modal'
         }`}
         onClick={(e) => e.stopPropagation()}
       >

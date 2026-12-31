@@ -60,16 +60,16 @@ export function CeremoniesHub({ passport, onOpenModal }: CeremoniesHubProps) {
             <article
               key={item.id}
               data-reveal-card
-              className="group flex flex-col border border-[#D4B06A]/18 bg-[#0D101B] transition-colors hover:border-[#D4B06A]/45"
+              className="glass-card group flex flex-col overflow-hidden rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:border-[#D4B06A]/50"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#121626]">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#121626]/60">
                 <img
                   src={item.image}
                   alt={item.title}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D101B] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D101B]/90 via-transparent to-transparent" />
               </div>
 
               <div className="flex flex-1 flex-col p-6">
@@ -97,7 +97,7 @@ export function CeremoniesHub({ passport, onOpenModal }: CeremoniesHubProps) {
         {/* Owlery 2027 Dispatch Banner */}
         <div
           data-reveal
-          className="mt-10 flex flex-col items-start justify-between gap-6 border border-[#D4B06A]/28 bg-[#101424] p-7 sm:flex-row sm:items-center sm:p-9"
+          className="glass-panel mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl p-7 sm:flex-row sm:items-center sm:p-9"
         >
           <div className="max-w-2xl">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#D4B06A] uppercase">
@@ -113,7 +113,7 @@ export function CeremoniesHub({ passport, onOpenModal }: CeremoniesHubProps) {
           <button
             type="button"
             onClick={() => onOpenModal('owlery')}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-2.5 bg-[#D4B06A] px-6 py-3.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase transition-colors hover:bg-[#E6C782]"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2.5 rounded-full bg-[#D4B06A] px-6 py-3.5 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase shadow-[0_10px_28px_-8px_rgba(212,176,106,0.45)] transition-all hover:scale-[1.02] hover:bg-[#E6C782]"
           >
             <Feather className="h-4 w-4" />
             <span>Open Owlery Composer</span>

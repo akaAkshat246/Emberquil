@@ -221,7 +221,7 @@ export function VoiceWaxSealModal({ defaultSender, onClose }: VoiceWaxSealModalP
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto border border-[#D4B06A]/35 bg-[#0D101B] p-6 sm:p-9"
+        className="glass-modal animate-modal-in max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -283,9 +283,9 @@ export function VoiceWaxSealModal({ defaultSender, onClose }: VoiceWaxSealModalP
         ) : (
           <div className="mt-5 space-y-5">
             {!user && (
-              <div className="flex items-center justify-between gap-3 border border-[#D4B06A]/22 bg-[#121626] p-3 text-xs text-[#C6C4BE]">
+              <div className="glass-card flex items-center justify-between gap-3 rounded-2xl p-3.5 text-xs text-[#C6C4BE]">
                 <span>Sign in with Google to save voice seals to your account.</span>
-                <button type="button" onClick={signInWithGoogle} className="shrink-0 cursor-pointer bg-[#D4B06A] px-3 py-1.5 font-semibold text-[#090B12]">
+                <button type="button" onClick={signInWithGoogle} className="shrink-0 cursor-pointer rounded-full bg-[#D4B06A] px-3.5 py-1.5 font-semibold text-[#090B12]">
                   Sign In
                 </button>
               </div>
@@ -298,7 +298,7 @@ export function VoiceWaxSealModal({ defaultSender, onClose }: VoiceWaxSealModalP
                 onChange={(e) => setTitle(e.target.value)}
                 maxLength={60}
                 placeholder="Wish title"
-                className="border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                className="glass-input rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
               />
               <input
                 type="text"
@@ -306,7 +306,7 @@ export function VoiceWaxSealModal({ defaultSender, onClose }: VoiceWaxSealModalP
                 onChange={(e) => setSender(e.target.value)}
                 maxLength={40}
                 placeholder="Your name"
-                className="border border-[#D4B06A]/25 bg-[#090B12] px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
+                className="glass-input rounded-xl px-3.5 py-2 text-sm text-[#F4F1EA] outline-none focus:border-[#D4B06A]"
               />
             </div>
 
@@ -330,12 +330,12 @@ export function VoiceWaxSealModal({ defaultSender, onClose }: VoiceWaxSealModalP
               </span>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-3 border border-[#D4B06A]/18 bg-[#090B12] p-5">
+            <div className="glass-card flex flex-wrap justify-center gap-3 rounded-2xl p-5">
               {!recording ? (
                 <button
                   type="button"
                   onClick={startRecording}
-                  className="inline-flex cursor-pointer items-center gap-2 bg-[#A83834] px-6 py-3 font-display text-xs font-semibold tracking-[0.16em] text-white uppercase hover:bg-[#C0423E]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#A83834] px-6 py-3 font-display text-xs font-semibold tracking-[0.16em] text-white uppercase hover:bg-[#C0423E]"
                 >
                   <Mic className="h-4 w-4" />
                   <span>Record 15s Wish</span>
@@ -344,7 +344,7 @@ export function VoiceWaxSealModal({ defaultSender, onClose }: VoiceWaxSealModalP
                 <button
                   type="button"
                   onClick={stopRecording}
-                  className="inline-flex cursor-pointer items-center gap-2 bg-[#D4B06A] px-6 py-3 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D4B06A] px-6 py-3 font-display text-xs font-semibold tracking-[0.16em] text-[#090B12] uppercase"
                 >
                   <Square className="h-4 w-4" />
                   <span>Stop ({15 - elapsed}s left)</span>

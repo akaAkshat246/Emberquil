@@ -283,7 +283,7 @@ export function PatronusModal({ currentPatronus, onComplete, onClose }: Patronus
     >
       <div
         ref={panelRef}
-        className="relative w-full max-w-2xl overflow-hidden border border-[#89B4EA]/35 bg-[#0B101D] p-6 sm:p-10"
+        className="glass-modal animate-modal-in relative w-full max-w-2xl overflow-hidden rounded-3xl border-[#89B4EA]/35 p-6 sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         {!casting && profile && (
@@ -314,7 +314,7 @@ export function PatronusModal({ currentPatronus, onComplete, onClose }: Patronus
                   key={c.label}
                   type="button"
                   onClick={() => choose(c.tag)}
-                  className="cursor-pointer border border-[#89B4EA]/25 bg-[#11192B] px-5 py-4 text-left transition-colors hover:border-[#BBD6F8] hover:bg-[#17233B]"
+                  className="glass-card cursor-pointer rounded-2xl border-[#89B4EA]/25 px-5 py-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#BBD6F8] hover:bg-[#17233B]/80"
                 >
                   <span className="block font-display text-base font-semibold text-[#EDF4FF]">
                     {c.label}
